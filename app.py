@@ -81,11 +81,6 @@ st.title("🔥 Heat Exchanger Duty Predictor")
 st.caption("Machine-learning surrogate of a DWSIM heat-exchanger simulation (HX-1). It predicts the heat duty from "
            "the hot inlet temperature and the cold-stream flow.")
 tm = M["test_metrics"]
-c = st.columns(4)
-c[0].metric("Model", "Poly ridge (deg 2)")
-c[1].metric("Test RMSE", f"{tm['RMSE']:.1f} kW")
-c[2].metric("Test R²", f"{tm['R2']:.3f}")
-c[3].metric("95 % prediction band", f"± {M['band'] * 100:.0f} %")
 
 tab_pred, tab_perf = st.tabs(["🎯 Predict", "🧪 Model performance"])
 
