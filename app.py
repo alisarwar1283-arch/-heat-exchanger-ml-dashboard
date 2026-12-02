@@ -13,7 +13,7 @@ import pandas as pd
 import plotly.graph_objects as go
 import streamlit as st
 
-from hx_common import features, poly_model, metrics, FEATS
+from hx_common import features, poly_model, FEATS
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ALPHA = 31.622776601683793          # Milestone 11 grid-search optimum
@@ -34,17 +34,9 @@ def load_tables():
 def build_model():
     data, _ = load_tables()
     X = lambda df: features(df.Th_in_C, df.mc_in_kg_s, df.mh_kg_s)
-    tr, va, te = (data[data.split == s] for s in ("Train", "Validation", "Test"))
+    tr, te = data[data.split == "Train"], data[data.split == "Test"]
     model = poly_model(2, ALPHA).fit(X(tr), tr.Q_kW)
-    pv = model.predict(X(va)); r = va.Q_kW.to_numpy() - pv
-    pt = model.predict(X(te))
-    return {
-        "model": model,
-        "band": float(np.quantile(np.abs(r / pv), 0.95)),      # 95 % proportional prediction band
-        "test": te.assign(pred=pt),
-        "test_metrics": metrics(te.Q_kW, pt),
-        "test_metrics_nominal": metrics(te.Q_nominal_kW, pt),
-    }
+    return {"model": model, "test": te.assign(pred=model.predict(X(te)))}
 
 
 def predict(th, mc, mh=1.0):
@@ -61,10 +53,8 @@ def simulator(th, mc):
     return (Q[i, j] * (1 - u) * (1 - v) + Q[i + 1, j] * u * (1 - v) + Q[i, j + 1] * (1 - u) * v + Q[i + 1, j + 1] * u * v)
 
 
-def response_fig(x, y, lo, hi, sim, x0, y0, xlabel):
+def response_fig(x, y, sim, x0, y0, xlabel):
     fig = go.Figure()
-    fig.add_trace(go.Scatter(x=np.r_[x, x[::-1]], y=np.r_[hi, lo[::-1]], fill="toself", fillcolor="rgba(31,119,180,0.15)",
-                             line=dict(width=0), hoverinfo="skip", name="95 % band"))
     fig.add_trace(go.Scatter(x=x, y=sim, line=dict(color="gray", dash="dash"), name="DWSIM simulator (noise-free)"))
     fig.add_trace(go.Scatter(x=x, y=y, line=dict(color="#1f77b4", width=3), name="ML model"))
     fig.add_trace(go.Scatter(x=[x0], y=[y0], mode="markers", marker=dict(size=12, color="#d62728"), name="Selected point"))
@@ -80,8 +70,6 @@ M = build_model()
 st.title("🔥 Heat Exchanger Duty Predictor")
 st.caption("Machine-learning surrogate of a DWSIM heat-exchanger simulation (HX-1). It predicts the heat duty from "
            "the hot inlet temperature and the cold-stream flow.")
-tm = M["test_metrics"]
-
 tab_pred, tab_perf = st.tabs(["🎯 Predict", "🧪 Model performance"])
 
 # ------------------------------------------------------------------ 1. single prediction
@@ -93,21 +81,17 @@ with tab_pred:
         mc = st.slider("Cold inlet mass flow, ṁc,in (kg/s)", *MC_RANGE, 2.5, 0.05)
         mh = st.slider("Hot stream mass flow, ṁh (kg/s)", *MH_RANGE, 1.0, 0.01,
                        help="Fixed at 1 kg/s in the simulation; small variations reflect measurement noise.")
-        q = float(predict(th, mc, mh)[0]); b = M["band"]
+        q = float(predict(th, mc, mh)[0])
         st.metric("Predicted heat duty", f"{q:.1f} kW")
-        st.write(f"95 % prediction band: **{q * (1 - b):.1f} – {q * (1 + b):.1f} kW**")
         qs = float(simulator(th, mc)[0])
-        st.write(f"DWSIM simulator at this point: **{qs:.1f} kW** (difference {q - qs:+.1f} kW)")
-        st.info("The band is wide because the recorded duty carries about 15 % measurement noise. "
-                "The model tracks the noise-free simulator much more closely "
-                f"(test RMSE vs. simulator ≈ {M['test_metrics_nominal']['RMSE']:.1f} kW).", icon="ℹ️")
+        st.write(f"DWSIM simulator at this point: **{qs:.1f} kW**")
     with right:
         st.subheader("Response curves")
         x = np.linspace(*TH_RANGE, 101); y = predict(x, mc, mh)
-        st.plotly_chart(response_fig(x, y, y * (1 - b), y * (1 + b), simulator(x, mc), th, q,
+        st.plotly_chart(response_fig(x, y, simulator(x, mc), th, q,
                                      f"Hot inlet temperature (°C)  —  at ṁc = {mc:.2f} kg/s"), width="stretch")
         x = np.linspace(*MC_RANGE, 101); y = predict(th, x, mh)
-        st.plotly_chart(response_fig(x, y, y * (1 - b), y * (1 + b), simulator(th, x), mc, q,
+        st.plotly_chart(response_fig(x, y, simulator(th, x), mc, q,
                                      f"Cold inlet mass flow (kg/s)  —  at Th,in = {th:.0f} °C"), width="stretch")
         st.caption("Duty rises almost linearly with Th,in. Above about 2–2.5 kg/s, extra cold flow adds little duty "
                    "(saturation, Milestone 12).")
@@ -116,9 +100,6 @@ with tab_pred:
 with tab_perf:
     st.subheader("Held-out test set (1,500 records, never used for training or tuning)")
     te = M["test"]
-    c = st.columns(4)
-    c[0].metric("RMSE", f"{tm['RMSE']:.2f} kW"); c[1].metric("MAE", f"{tm['MAE']:.2f} kW")
-    c[2].metric("R²", f"{tm['R2']:.3f}"); c[3].metric("MAPE", f"{tm['MAPE']:.1f} %")
     l, r = st.columns(2)
     with l:
         lo, hi = float(te[["Q_kW", "pred"]].min().min()), float(te[["Q_kW", "pred"]].max().max())
@@ -132,22 +113,6 @@ with tab_perf:
         fig.update_layout(title="Residuals (recorded − predicted)", xaxis_title="kW", yaxis_title="Count",
                           height=400, margin=dict(l=10, r=10, t=40, b=10))
         st.plotly_chart(fig, width="stretch")
-    st.markdown(f"""
-**Why R² is about 0.5:** the recorded duty contains about 15 % Gaussian measurement noise, and the input readings are
-noisy too. Against the noise-free simulator duty, the same predictions reach **R² = {M['test_metrics_nominal']['R2']:.3f}**
-(RMSE {M['test_metrics_nominal']['RMSE']:.1f} kW). The model has learned the physics; the remaining error is mostly noise
-that no model can predict.
-""")
-    p = os.path.join(HERE, "milestone9_outputs", "test_results_all_models.csv")
-    if os.path.exists(p):
-        st.markdown("**Model comparison on the test set (Milestone 9)**")
-        cmp = pd.read_csv(p)[["Model", "Test RMSE", "Test MAE", "Test R2", "Test MAPE"]]
-        st.dataframe(cmp.round(3), width="stretch", hide_index=True)
-    p = os.path.join(HERE, "milestone11_outputs", "before_after_tuning.csv")
-    if os.path.exists(p):
-        st.markdown("**Hyperparameter tuning (Milestone 11, 5-fold CV on training data)**")
-        tun = pd.read_csv(p)[["Model", "Stage", "Hyperparameters", "CV RMSE", "Val RMSE", "Val R2"]]
-        st.dataframe(tun.round(3), width="stretch", hide_index=True)
 
 st.divider()
 st.caption("Machine Learning in Chemical Engineering, Milestone 13 prototype. Model: degree-2 polynomial ridge "
