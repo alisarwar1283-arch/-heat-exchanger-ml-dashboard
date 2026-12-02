@@ -1,0 +1,34 @@
+Polynomial ridge     Before (M8 default)          CV RMSE 274.6  val R2 0.9187 MedAPE 15.57%
+Polynomial ridge     After (grid best)            CV RMSE 261.4  val R2 0.9278 MedAPE 14.17%
+Gradient boosting    Before (M8 default)          CV RMSE 288.4  val R2 0.9112 MedAPE 15.99%
+Gradient boosting    After (random search)        CV RMSE 273.3  val R2 0.9209 MedAPE 14.44%
+Random forest        Before (M8 default)          CV RMSE 274.6  val R2 0.9201 MedAPE 14.13%
+Random forest        After (random search)        CV RMSE 275.0  val R2 0.9199 MedAPE 14.39%
+Neural network (MLP) Before (M8 default)          CV RMSE 263.6  val R2 0.9265 MedAPE 14.33%
+Neural network (MLP) After (random search)        CV RMSE 263.7  val R2 0.9273 MedAPE 14.53%
+Neural network (MLP) After + log target           CV RMSE 275.2  val R2 0.9217 MedAPE 15.31%
+FINAL: Polynomial ridge After (grid best) degree 4, α = 0.001
+test before: {'MAE': 157.065002403313, 'MSE': 77538.29654030164, 'RMSE': 278.4569922632607, 'R2': 0.9234733120614039, 'MAPE': 26.53807899791086, 'MedAPE': 14.536459483881476, 'nRMSE': 0.27663457473460557, 'nMAE': 0.17018866038823305}
+test after: {'MAE': 155.39503996037004, 'MSE': 77886.43388640291, 'RMSE': 279.08141085784075, 'R2': 0.9231297167126072, 'MAPE': 23.72534437200325, 'MedAPE': 14.071557870809322, 'nRMSE': 0.27725490669669445, 'nMAE': 0.16837916325829105}
+Neural network (MLP) Disclosed: all 21 features   CV RMSE 194.1  val R2 0.9609 MedAPE 10.88%
+                  Model                       Stage   CV RMSE  CV RMSE sd   CV R2  Train R2  Val RMSE  Val R2  Val MedAPE %  R2 gap (train-val)  Fit time (s)
+0      Polynomial ridge         Before (M8 default)  274.5550      5.6565  0.9261    0.9267  281.1302  0.9187       15.5735              0.0080        0.0418
+1      Polynomial ridge           After (grid best)  261.4200      3.9083  0.9331    0.9346  264.8286  0.9278       14.1711              0.0068        0.1460
+2     Gradient boosting         Before (M8 default)  288.4086      4.9122  0.9185    0.9259  293.7181  0.9112       15.9941              0.0147       13.1228
+3     Gradient boosting       After (random search)  273.2916      4.7824  0.9268    0.9386  277.2665  0.9209       14.4423              0.0177       46.0002
+4         Random forest         Before (M8 default)  274.6032      5.2404  0.9261    0.9503  278.6362  0.9201       14.1305              0.0302        2.3020
+5         Random forest       After (random search)  274.9568      5.4469  0.9259    0.9511  278.9717  0.9199       14.3863              0.0312       43.4195
+6  Neural network (MLP)         Before (M8 default)  263.6448      4.6585  0.9319    0.9337  267.2376  0.9265       14.3340              0.0072        3.9103
+7  Neural network (MLP)       After (random search)  263.6904      4.1716  0.9319    0.9350  265.7997  0.9273       14.5325              0.0077        9.5596
+8  Neural network (MLP)          After + log target  275.2232      5.3803  0.9258    0.9281  275.8806  0.9217       15.3069              0.0064        8.2308
+9  Neural network (MLP)  Disclosed: all 21 features  194.0565      3.3120  0.9631    0.9698  194.9189  0.9609       10.8820              0.0089       12.4438
+ Training records  Train RMSE  CV RMSE  CV RMSE sd
+             1659      238.85   394.65      120.29
+             6163      251.93   281.46       12.91
+            10667      253.39   268.47        7.54
+            15171      256.05   268.12        9.51
+            19675      256.55   262.31        4.54
+            24179      256.66   262.20        4.17
+            28683      258.01   261.73        3.84
+            33187      258.15   261.42        3.91
+outputs written to /home/abdulbasit/Desktop/ali ml project/Project/new_dataset_study/m11_outputs

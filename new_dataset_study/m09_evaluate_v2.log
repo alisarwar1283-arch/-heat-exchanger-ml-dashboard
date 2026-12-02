@@ -1,0 +1,37 @@
+Linear Regression                test R2 0.9118 RMSE 298.9 MedAPE 18.96%  (val match: True)
+Polynomial Regression (deg 2)    test R2 0.9529 RMSE 218.6 MedAPE 10.98%  (val match: True)
+Decision Tree                    test R2 0.8922 RMSE 330.5 MedAPE 19.12%  (val match: True)
+Random Forest                    test R2 0.9496 RMSE 226.0 MedAPE 9.61%  (val match: True)
+Gradient Boosting                test R2 0.9493 RMSE 226.6 MedAPE 12.06%  (val match: True)
+SVR (RBF)                        test R2 0.9548 RMSE 214.1 MedAPE 9.95%  (val match: True)
+Neural Network (MLP)             test R2 0.9589 RMSE 204.1 MedAPE 10.14%  (val match: True)
+                           Model    Val RMSE  M8 Val RMSE  Matches M8
+0              Linear Regression  289.859521   289.859521        True
+1  Polynomial Regression (deg 2)  207.497952   207.497952        True
+2                  Decision Tree  321.066292   321.066292        True
+3                  Random Forest  212.088021   212.088021        True
+4              Gradient Boosting  215.783693   215.783693        True
+5                      SVR (RBF)  199.191316   199.191316        True
+6           Neural Network (MLP)  194.937003   194.937003        True
+                           Model  Test MAE      Test MSE  Test RMSE  Test R2  Test MAPE  Test MedAPE  Test nRMSE  Test nMAE  Val RMSE  RMSE change val->test  Predict time 8890 rows (ms)
+6           Neural Network (MLP)  104.5553  4.166809e+04   204.1276   0.9589    26.5031      10.1426      0.2028     0.1133  194.9370                 9.1906                       2.5548
+5                      SVR (RBF)  104.6490  4.583904e+04   214.1005   0.9548    44.4550       9.9491      0.2127     0.1134  199.1913                14.9092                    4199.4958
+1  Polynomial Regression (deg 2)  116.6608  4.777263e+04   218.5695   0.9529    29.1583      10.9757      0.2171     0.1264  207.4980                11.0716                      23.9867
+3                  Random Forest  112.5201  5.109820e+04   226.0491   0.9496    16.3815       9.6054      0.2246     0.1219  212.0880                13.9611                      70.0713
+4              Gradient Boosting  123.9872  5.135919e+04   226.6257   0.9493    32.6773      12.0641      0.2251     0.1343  215.7837                10.8420                      22.5658
+0              Linear Regression  181.9105  8.931866e+04   298.8623   0.9118    87.6366      18.9581      0.2969     0.1971  289.8595                 9.0028                       1.5341
+2                  Decision Tree  190.2156  1.092268e+05   330.4948   0.8922    45.7492      19.1152      0.3283     0.2061  321.0663                 9.4285                       1.3784
+7      Mean predictor (baseline)  684.3905  1.013219e+06  1006.5880  -0.0000   557.8504      69.6085      1.0000     0.7416       NaN                    NaN                          NaN
+bootstrap 95% CI: {'RMSE': [182.131, 237.818], 'R2': [0.945, 0.967], 'MAE': [101.168, 108.472], 'RMSE(best) - RMSE(SVR (RBF))': [-23.044, -2.383], 'RMSE(best) - RMSE(linear)': [-106.933, -80.732]}
+                            Group     n      MAE         MSE     RMSE     R2     MAPE  MedAPE  nRMSE   nMAE  Mean residual
+0                All test records  8890  104.555   41668.090  204.128  0.959   26.503  10.143  0.203  0.113          0.058
+1                  Unflagged (M4)  8628  106.261   37029.995  192.432  0.963   16.698   9.772  0.192  0.112         -0.816
+2                    Flagged (M4)   262   48.384  194406.580  440.916  0.720  349.412  70.706  0.530  0.531         28.849
+3                      Q 0-100 kW   778   24.728    1501.326   38.747 -0.865  145.667  36.390  1.366  0.485         -4.477
+4                    Q 100-500 kW  3005   56.609   10808.256  103.963  0.184   21.013  12.506  0.903  0.191        -15.947
+5                   Q 500-2000 kW  4173  119.928   37735.851  194.257  0.764   12.319   8.414  0.486  0.118         -2.862
+6                 Q 2000-1e+09 kW   934  256.625  191981.553  438.157  0.879    8.282   5.683  0.348  0.079         68.378
+7  Side-1 fluid water-like (cp>3)  2537  183.229  112022.464  334.698  0.946   26.614  10.776  0.232  0.121         -3.878
+8    Side-1 fluid oil/glycol-like  6353   73.138   13572.852  116.503  0.966   26.459   9.883  0.185  0.106          1.630
+flag sensitivity: {'val_RMSE_all_records': 194.93700343136578, 'val_RMSE_without_flagged': 197.48381960584402, 'n_flagged_train': 1238}
+outputs written to /home/abdulbasit/Desktop/ali ml project/Project/new_dataset_study/m09_outputs

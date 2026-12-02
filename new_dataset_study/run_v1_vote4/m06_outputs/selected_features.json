@@ -1,0 +1,13 @@
+{
+ "selected": [
+  "Qmax",
+  "Qmax_x_eps",
+  "log_Qmax",
+  "m1",
+  "C1"
+ ],
+ "pruned": {},
+ "votes_threshold": 4,
+ "top_k": 6,
+ "n_candidates": 21
+}

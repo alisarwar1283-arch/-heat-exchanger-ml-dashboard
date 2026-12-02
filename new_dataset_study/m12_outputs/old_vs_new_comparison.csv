@@ -1,0 +1,26 @@
+Stage,Metric,Old dataset,New dataset,Note
+M2-M3 data,Rows used,10000,59263,
+M2-M3 data,Source,"DWSIM simulation, 1 exchanger, 15 % Gaussian noise on Q","PHE sizing records, 28 fluids, varying plates, noise-free",
+M2-M3 data,Target range (kW),36-199,0.10-10865,
+M2-M3 data,Target skew,0.26,2.7,new target is strongly right-skewed
+M6 features,Selected features,"Th_in_C, Th_sq, Th_x_sat","Qmax, Qmax_x_eps, log_Qmax, m1, C1, A_per_plate, Thickness, cp1, Cmin, Cmax, m2, cp2, Cr, NP, eps_proxy, A_per_Cmin, dTmax, Temp2In, Temp1In, A",
+M8 validation,Best model,Polynomial Regression (deg 2),Neural Network (MLP),
+M8 validation,Val R2,0.49,0.961,
+M8 validation,Val nRMSE (RMSE / sd y),0.714,0.198,lower is better; 1.0 = mean predictor
+M8 validation,Val median APE (%),10.97,10.28,
+M9 test,Test R2,0.514,0.959,
+M9 test,Test nRMSE,0.697,0.203,
+M9 test,Test nMAE (MAE / mean y),0.132,0.113,
+M9 test,Test median APE (%),11.14,10.14,
+M9 test,Test MAPE (%),13.95,26.5,MAPE dominated by large % errors on small duties
+M9 test,Test R2 bootstrap 95 % CI,0.480-0.544,0.945-0.967,
+"M11 tuned, test",Final model,"Polynomial ridge (deg 2, α = 31.6)",Gradient boosting (After + log target),
+"M11 tuned, test",Test R2,0.514,0.96,
+"M11 tuned, test",Test nRMSE,0.697,0.2,
+"M11 tuned, test",Test median APE (%),11.19,8.26,
+"M11 tuned, test",Test R2 against noise-free Q (old) / recorded Q (new),0.871,0.96,fairest like-for-like: both against a noise-free target
+"M11 tuned, test",Test median APE vs noise-free Q (%),4.39,8.26,
+Ceiling,Best achievable test R2 on recorded target,0.6,≈ 1 (no noise; Q is a deterministic function of the full record),
+M11 learning curve,CV RMSE drop over the second half of the curve (%),0.04,4.72,old: plateau; new: still improving slowly
+Disclosed,Test R2 with all engineered features (outside M6 rule),-,0.957,
+Disclosed,"Test median APE, all engineered features (%)",-,9.98,

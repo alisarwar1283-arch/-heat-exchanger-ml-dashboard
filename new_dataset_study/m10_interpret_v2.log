@@ -1,0 +1,24 @@
+    Feature  RMSE increase (kW)   sd
+       Qmax              469.26 2.63
+ Qmax_x_eps              333.54 3.64
+        cp1              226.53 3.59
+        cp2              170.83 5.18
+         m1              157.41 4.76
+  eps_proxy              108.48 1.74
+   log_Qmax               98.66 3.60
+       Cmin               86.12 2.07
+         m2               64.23 3.29
+A_per_plate               60.41 2.45
+          A               60.12 2.35
+         NP               50.05 1.76
+       Cmax               49.35 1.87
+         C1               48.57 2.66
+  Thickness               47.40 2.85
+         Cr               30.40 1.74
+      dTmax               21.14 0.86
+    Temp2In                9.48 0.69
+ A_per_Cmin                8.80 0.55
+    Temp1In                6.03 0.57
+monotonic share: {'m1': 0.7692307692307693, 'm2': 0.9743589743589743, 'dT': 1.0, 'A': 0.9743589743589743}
+gains: {'dQ/dm1 low flow (kW per kg/s)': 202.07, 'dQ/dm1 high flow (kW per kg/s)': -18.94, 'dQ/dA small A (kW per m2)': 32.51, 'dQ/dA large A (kW per m2)': 1.46, 'dQ/d(dT) (kW per K)': 81.63, 'water/oil ratio at median m1': 2.69}
+outputs written to /home/abdulbasit/Desktop/ali ml project/Project/new_dataset_study/m10_outputs

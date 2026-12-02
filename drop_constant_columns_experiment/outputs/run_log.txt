@@ -1,0 +1,118 @@
+A Linear Regression                valRMSE noisy 17.932  clean 7.038  (0.0s)
+A Polynomial Regression (deg 2)    valRMSE noisy 17.882  clean 6.766  (0.1s)
+A Decision Tree                    valRMSE noisy 18.114  clean 7.359  (0.2s)
+A Random Forest                    valRMSE noisy 18.575  clean 8.049  (6.3s)
+A Gradient Boosting                valRMSE noisy 17.957  clean 6.908  (21.3s)
+A SVR (RBF)                        valRMSE noisy 17.932  clean 6.855  (24.6s)
+A Neural Network (MLP)             valRMSE noisy 17.917  clean 6.833  (6.3s)
+B Linear Regression                valRMSE noisy 17.932  clean 7.032  (0.1s)
+B Polynomial Regression (deg 2)    valRMSE noisy 17.882  clean 6.756  (0.1s)
+B Decision Tree                    valRMSE noisy 18.055  clean 7.326  (0.2s)
+B Random Forest                    valRMSE noisy 18.655  clean 8.114  (19.5s)
+B Gradient Boosting                valRMSE noisy 17.994  clean 6.959  (20.0s)
+B SVR (RBF)                        valRMSE noisy 17.942  clean 6.851  (15.5s)
+B Neural Network (MLP)             valRMSE noisy 17.927  clean 6.815  (4.0s)
+C Linear Regression                valRMSE noisy 18.000  clean 7.448  (0.1s)
+C Polynomial Regression (deg 2)    valRMSE noisy 18.002  clean 7.156  (0.2s)
+C Decision Tree                    valRMSE noisy 18.210  clean 7.507  (0.4s)
+C Random Forest                    valRMSE noisy 18.202  clean 7.419  (8.1s)
+C Gradient Boosting                valRMSE noisy 18.020  clean 7.034  (54.0s)
+C SVR (RBF)                        valRMSE noisy 18.518  clean 8.010  (17.5s)
+C Neural Network (MLP)             valRMSE noisy 18.093  clean 7.497  (6.1s)
+D Linear Regression                valRMSE noisy 17.998  clean 7.452  (0.1s)
+D Polynomial Regression (deg 2)    valRMSE noisy 17.974  clean 7.098  (0.1s)
+D Decision Tree                    valRMSE noisy 18.145  clean 7.451  (0.2s)
+D Random Forest                    valRMSE noisy 18.309  clean 7.737  (6.5s)
+D Gradient Boosting                valRMSE noisy 18.040  clean 6.964  (24.4s)
+D SVR (RBF)                        valRMSE noisy 18.071  clean 7.095  (15.8s)
+D Neural Network (MLP)             valRMSE noisy 18.034  clean 7.048  (5.7s)
+E Linear Regression                valRMSE noisy 17.931  clean 7.036  (0.1s)
+E Polynomial Regression (deg 2)    valRMSE noisy 17.872  clean 6.749  (0.1s)
+E Decision Tree                    valRMSE noisy 17.978  clean 7.119  (0.2s)
+E Random Forest                    valRMSE noisy 18.196  clean 7.394  (6.3s)
+E Gradient Boosting                valRMSE noisy 17.881  clean 6.809  (17.3s)
+E SVR (RBF)                        valRMSE noisy 17.893  clean 6.791  (15.1s)
+E Neural Network (MLP)             valRMSE noisy 17.898  clean 6.809  (4.8s)
+
+Bayes ceiling (validation): {'val_noisy_RMSE': 17.883, 'val_noisy_R2': 0.49, 'val_clean_RMSE': 6.735, 'val_clean_R2': 0.878}
+Arm                         Model  Val RMSE (noisy target)  Val RMSE (clean target)  Val R2 (clean target)
+  A             Linear Regression                   17.932                    7.038                  0.867
+  A Polynomial Regression (deg 2)                   17.882                    6.766                  0.877
+  A                 Decision Tree                   18.114                    7.359                  0.854
+  A                 Random Forest                   18.575                    8.049                  0.826
+  A             Gradient Boosting                   17.957                    6.908                  0.872
+  A                     SVR (RBF)                   17.932                    6.855                  0.874
+  A          Neural Network (MLP)                   17.917                    6.833                  0.874
+  B             Linear Regression                   17.932                    7.032                  0.867
+  B Polynomial Regression (deg 2)                   17.882                    6.756                  0.877
+  B                 Decision Tree                   18.055                    7.326                  0.856
+  B                 Random Forest                   18.655                    8.114                  0.823
+  B             Gradient Boosting                   17.994                    6.959                  0.870
+  B                     SVR (RBF)                   17.942                    6.851                  0.874
+  B          Neural Network (MLP)                   17.927                    6.815                  0.875
+  C             Linear Regression                   18.000                    7.448                  0.851
+  C Polynomial Regression (deg 2)                   18.002                    7.156                  0.862
+  C                 Decision Tree                   18.210                    7.507                  0.848
+  C                 Random Forest                   18.202                    7.419                  0.852
+  C             Gradient Boosting                   18.020                    7.034                  0.867
+  C                     SVR (RBF)                   18.518                    8.010                  0.827
+  C          Neural Network (MLP)                   18.093                    7.497                  0.849
+  D             Linear Regression                   17.998                    7.452                  0.851
+  D Polynomial Regression (deg 2)                   17.974                    7.098                  0.864
+  D                 Decision Tree                   18.145                    7.451                  0.851
+  D                 Random Forest                   18.309                    7.737                  0.839
+  D             Gradient Boosting                   18.040                    6.964                  0.869
+  D                     SVR (RBF)                   18.071                    7.095                  0.865
+  D          Neural Network (MLP)                   18.034                    7.048                  0.866
+  E             Linear Regression                   17.931                    7.036                  0.867
+  E Polynomial Regression (deg 2)                   17.872                    6.749                  0.877
+  E                 Decision Tree                   17.978                    7.119                  0.864
+  E                 Random Forest                   18.196                    7.394                  0.853
+  E             Gradient Boosting                   17.881                    6.809                  0.875
+  E                     SVR (RBF)                   17.893                    6.791                  0.876
+  E          Neural Network (MLP)                   17.898                    6.809                  0.875
+Comparison                         Model  CV dRMSE clean (mean)  CV dRMSE clean (SE)  Val dRMSE clean        Verdict
+    A -> B             Linear Regression                 -0.007                0.001           -0.006         better
+    A -> B Polynomial Regression (deg 2)                 -0.012                0.001           -0.010         better
+    A -> B                 Decision Tree                 -0.022                0.042           -0.034 no real change
+    A -> B                 Random Forest                 -0.050                0.017            0.066         better
+    A -> B             Gradient Boosting                 -0.026                0.010            0.052         better
+    A -> B                     SVR (RBF)                 -0.013                0.001           -0.004         better
+    A -> B          Neural Network (MLP)                 -0.009                0.002           -0.018         better
+    C -> D             Linear Regression                 -0.012                0.003            0.005         better
+    C -> D Polynomial Regression (deg 2)                 -0.112                0.010           -0.058         better
+    C -> D                 Decision Tree                 -0.115                0.014           -0.056         better
+    C -> D                 Random Forest                  0.229                0.024            0.318          worse
+    C -> D             Gradient Boosting                 -0.049                0.016           -0.071         better
+    C -> D                     SVR (RBF)                 -0.919                0.036           -0.915         better
+    C -> D          Neural Network (MLP)                 -0.322                0.019           -0.449         better
+    B -> E             Linear Regression                 -0.006                0.004            0.004 no real change
+    B -> E Polynomial Regression (deg 2)                 -0.020                0.004           -0.007         better
+    B -> E                 Decision Tree                 -0.312                0.038           -0.207         better
+    B -> E                 Random Forest                 -0.682                0.025           -0.721         better
+    B -> E             Gradient Boosting                 -0.222                0.013           -0.150         better
+    B -> E                     SVR (RBF)                 -0.041                0.007           -0.060         better
+    B -> E          Neural Network (MLP)                 -0.056                0.010           -0.006         better
+    Arm                         Model  Test RMSE (noisy target)  Test R2 (noisy target)  Test RMSE (clean target)  Test R2 (clean target)
+      A Polynomial Regression (deg 2)                    18.022                   0.514                     6.962                   0.871
+      A                 Random Forest                    18.489                   0.489                     8.165                   0.823
+      A          Neural Network (MLP)                    18.072                   0.512                     7.008                   0.869
+      B Polynomial Regression (deg 2)                    18.011                   0.515                     6.950                   0.871
+      B                 Random Forest                    18.406                   0.493                     8.118                   0.825
+      B          Neural Network (MLP)                    18.055                   0.513                     7.000                   0.870
+      C Polynomial Regression (deg 2)                    18.191                   0.505                     7.319                   0.857
+      C                 Random Forest                    18.290                   0.500                     7.586                   0.847
+      C          Neural Network (MLP)                    18.363                   0.496                     7.635                   0.845
+      D Polynomial Regression (deg 2)                    18.182                   0.506                     7.219                   0.861
+      D                 Random Forest                    18.479                   0.489                     7.859                   0.836
+      D          Neural Network (MLP)                    18.137                   0.508                     7.188                   0.862
+ceiling                 Bayes-optimal                    17.984                   0.516                     6.928                   0.872
+{
+  "clean_Q_equals_clean_LMTD": true,
+  "cold_outlet_temperature_constant_K": 2011.51,
+  "share_rows_hot_outlet_above_hot_inlet": 0.0206,
+  "corr_clean_Q_vs_mh_cp_dT_hot": 0.9871261890572015,
+  "hot_outlet_noise_sd_K": 36.45244506004976,
+  "clean_hot_dT_sd_K": 62.82611211490701,
+  "note": "Cold-side balance m*cp*dT is unusable (cold outlet is a constant 2011.5 K). The hot-side balance tracks Q on clean data (corr ~0.99), but the noisy hot-outlet reading has ~36 K noise against a ~63 K spread of dT, and adding it as an input (arms C/D) did not beat the 2-input models. Q = UA*LMTD (UA = 1 kW/K) holds exactly, so it is used as label denoising in arm E."
+}

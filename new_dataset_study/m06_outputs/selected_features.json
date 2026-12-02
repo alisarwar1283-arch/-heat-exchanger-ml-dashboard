@@ -1,0 +1,72 @@
+{
+ "selected": [
+  "Qmax",
+  "Qmax_x_eps",
+  "log_Qmax",
+  "m1",
+  "C1",
+  "A_per_plate",
+  "Thickness",
+  "cp1",
+  "Cmin",
+  "Cmax",
+  "m2",
+  "cp2",
+  "Cr",
+  "NP",
+  "eps_proxy",
+  "A_per_Cmin",
+  "dTmax",
+  "Temp2In",
+  "Temp1In",
+  "A"
+ ],
+ "pruned": {
+  "C2": "|r| = 0.952 with Cmax"
+ },
+ "chosen_rule": "all candidates (pruned)",
+ "rule_comparison": [
+  {
+   "Rule": "all candidates (pruned)",
+   "n": 20,
+   "Features": "Qmax, Qmax_x_eps, log_Qmax, m1, C1, A_per_plate, Thickness, cp1, Cmin, Cmax, m2, cp2, Cr, NP, eps_proxy, A_per_Cmin, dTmax, Temp2In, Temp1In, A",
+   "CV RMSE Neural Network (MLP)": 194.31390864192323,
+   "CV RMSE Random Forest": 207.701176984805,
+   "CV RMSE (mean)": 201.00754281336413
+  },
+  {
+   "Rule": ">= 3 votes + geometry kept",
+   "n": 11,
+   "Features": "Qmax, Qmax_x_eps, log_Qmax, m1, C1, A_per_plate, Thickness, cp1, Cmin, NP, A",
+   "CV RMSE Neural Network (MLP)": 227.8993251007355,
+   "CV RMSE Random Forest": 229.27283432434805,
+   "CV RMSE (mean)": 228.5860797125418
+  },
+  {
+   "Rule": ">= 3 votes",
+   "n": 9,
+   "Features": "Qmax, Qmax_x_eps, log_Qmax, m1, C1, A_per_plate, Thickness, cp1, Cmin",
+   "CV RMSE Neural Network (MLP)": 229.41864676878157,
+   "CV RMSE Random Forest": 230.60905777232648,
+   "CV RMSE (mean)": 230.01385227055403
+  },
+  {
+   "Rule": ">= 4 votes + geometry kept",
+   "n": 9,
+   "Features": "Qmax, Qmax_x_eps, log_Qmax, m1, C1, A_per_plate, Thickness, NP, A",
+   "CV RMSE Neural Network (MLP)": 231.75128847900336,
+   "CV RMSE Random Forest": 235.53151593820834,
+   "CV RMSE (mean)": 233.64140220860585
+  },
+  {
+   "Rule": "v1: >= 4 votes",
+   "n": 5,
+   "Features": "Qmax, Qmax_x_eps, log_Qmax, m1, C1",
+   "CV RMSE Neural Network (MLP)": 263.6447866194804,
+   "CV RMSE Random Forest": 274.6032162457253,
+   "CV RMSE (mean)": 269.1240014326029
+  }
+ ],
+ "top_k": 6,
+ "n_candidates": 21
+}

@@ -1,0 +1,63 @@
+{
+  "m8_best": "Neural Network (MLP)",
+  "poly_grid_best": {
+    "degree": 4,
+    "alpha": 0.001,
+    "cv_rmse": 261.4200453795913
+  },
+  "gb_best_params": {
+    "learning_rate": 0.017371997688647268,
+    "max_depth": 7,
+    "min_samples_leaf": 63,
+    "n_estimators": 423,
+    "subsample": 0.6093821097865351
+  },
+  "rf_best_params": {
+    "max_depth": 10,
+    "max_features": 5,
+    "min_samples_leaf": 2
+  },
+  "mlp_best_params": {
+    "regressor__model__alpha": 2.458603276328006e-05,
+    "regressor__model__batch_size": 512,
+    "regressor__model__hidden_layer_sizes": [
+      64,
+      64,
+      32
+    ],
+    "regressor__model__learning_rate_init": 0.0005262568046235237
+  },
+  "final_model": "Polynomial ridge",
+  "final_stage": "After (grid best)",
+  "final_params": "degree 4, \u03b1 = 0.001",
+  "test_before": {
+    "MAE": 157.065002403313,
+    "MSE": 77538.29654030164,
+    "RMSE": 278.4569922632607,
+    "R2": 0.9234733120614039,
+    "MAPE": 26.53807899791086,
+    "MedAPE": 14.536459483881476,
+    "nRMSE": 0.27663457473460557,
+    "nMAE": 0.17018866038823305
+  },
+  "test_after": {
+    "MAE": 155.39503996037004,
+    "MSE": 77886.43388640291,
+    "RMSE": 279.08141085784075,
+    "R2": 0.9231297167126072,
+    "MAPE": 23.72534437200325,
+    "MedAPE": 14.071557870809322,
+    "nRMSE": 0.27725490669669445,
+    "nMAE": 0.16837916325829105
+  },
+  "test_all_features_disclosed": {
+    "MAE": 108.35357038658638,
+    "MSE": 42527.97813885342,
+    "RMSE": 206.2231270707857,
+    "R2": 0.9580268659887325,
+    "MAPE": 29.461865890036364,
+    "MedAPE": 10.866215569355383,
+    "nRMSE": 0.20487345853298666,
+    "nMAE": 0.11740711622709837
+  }
+}

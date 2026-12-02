@@ -40,7 +40,7 @@ for it in body:
     if c: check(f"{c[0]} {c[1]} unique", c[1] not in fin[c[0]]); fin[c[0]][c[1]] = c[2]
 check("chapters 1-12 in order + References", [int(h.split(".")[0]) for h in h1[:-1]] == list(range(1, 13)) and h1[-1] == "References",
       "; ".join(h1))
-for k, n in (("Table", 20), ("Figure", 12), ("Eq", 20)):
+for k, n in (("Table", 21), ("Figure", 12), ("Eq", 20)):
     check(f"{k} numbers sequential 1-{n}", sorted(fin[k]) == list(range(1, n + 1)), str(sorted(fin[k])))
 # caption fields carry the new number in the \r switch and in the cached result
 for kind, n, shown in re.findall(r'<w:fldSimple w:instr="SEQ (Table|Figure) \\\* ARABIC \\r (\d+)"><w:r><w:t xml:space="preserve">(\d+)</w:t>', x):

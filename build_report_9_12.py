@@ -20,6 +20,8 @@ gain = pd.read_csv(os.path.join(PROJ, "milestone10_outputs/cold_flow_gain.csv"))
 satc = pd.read_csv(os.path.join(PROJ, "milestone12_outputs/cold_flow_saturation.csv"))
 det = pd.read_csv(os.path.join(PROJ, "milestone12_outputs/monitoring_detection_limits.csv"))
 fs = pd.read_csv(os.path.join(PROJ, "milestone9_outputs/flag_sensitivity.csv"))
+imp = pd.read_csv(os.path.join(PROJ, "improvement_outputs/improvement_results.csv")).set_index("Variant")
+imps = json.load(open(os.path.join(PROJ, "improvement_outputs/improvement_summary.json"))); iv = imps["intervals"]
 
 # ------------------------------------------------------------------ numbers
 row = lambda name: t9[t9.Model == name].iloc[0]
@@ -79,7 +81,7 @@ B += [H1("8. Milestone 9: Model Evaluation"), H2("8.1 Evaluation Procedure"),
       P(f"The recorded heat load contains measurement scatter with a standard deviation of {noise['Q']['noise_sd']:.1f} kW "
         f"({noise['Q']['relative_noise_sd'] * 100:.0f} % of the value). Even the exact noise-free heat load of the simulator, used as a "
         f"predictor of the recorded load, gives only R² = {f3(ceil['R2'])} and RMSE = {f2(ceil['RMSE'])} kW on the test records (last row of "
-        f"Table 12). This is the practical upper limit for any model. The selected model reaches {P2['Test R2'] / ceil['R2'] * 100:.0f} % of this R², "
+        f"Table 12). This is the upper limit for a model that could see the noise-free inputs; the limit for the measured, noisy inputs is derived in Section 10.4. The selected model reaches {P2['Test R2'] / ceil['R2'] * 100:.0f} % of this R², "
         f"and only {mse_floor_share:.0f} % of its MSE lies above the noise floor. When its predictions are compared with the noise-free heat load "
         f"(Figure 7b), R² rises to {f3(P2['R2 vs nominal Q'])} and RMSE falls to {f2(P2['RMSE vs nominal Q'])} kW. The model has therefore "
         f"captured the underlying exchanger behaviour, and most of the 18 kW error is scatter in the recorded target that no model can predict."),
@@ -243,6 +245,37 @@ B += [H1("10. Milestone 11: Hyperparameter Optimization"), H2("10.1 Strategy"),
         f"properties, or a fouling indicator."),
       FIG(os.path.join(PROJ, "milestone11_outputs/fig11_tuning_learning_curve.png"), 11,
           "(a) Cross-validated RMSE of the polynomial model versus ridge penalty for degrees 1–4; (b) learning curve of the tuned model"),
+      H2("10.4 Limits of Improvement"),
+      P(f"To establish whether any model could do better, a Bayes-optimal reference predictor was constructed on the validation set. It knows the "
+        f"simulator exactly (the 100 × 100 grid of noise-free heat loads and the noise levels of the measurements, about 5 % on T_{{h,in}} and "
+        f"ṁ_{{c,in}}) and returns the expected noise-free heat load for the same noisy readings that the model receives. No model trained on these "
+        f"inputs can beat it [11]. Its validation RMSE is {imp.loc['Bayes-optimal, same inputs (ceiling)', 'Val RMSE']:.3f} kW, the same as that "
+        f"of the tuned model ({imp.loc['Selected model (baseline)', 'Val RMSE']:.3f} kW; Table 18). The limit given in Section 8.3 assumed "
+        f"noise-free inputs, which no real model receives; with the measured inputs the model is already at the optimum."),
+      P(f"Five further changes were tested with cross-validation and the validation set: averaging the two cold-flow readings, adding the hot outlet "
+        f"temperature, weighted least squares for the proportional noise, a log-transformed target and gradient boosting on all legitimate inputs. None "
+        f"lowered the validation RMSE. Adding ΔT_{{lm}} lowered it to {imp.loc['f. + ΔTlm (TARGET LEAKAGE, not allowed)', 'Val RMSE']:.2f} kW, but "
+        f"only because ΔT_{{lm}} is a second noisy reading of the target (Section 3.2), which is target leakage. The remaining error can be reduced only "
+        f"with better data: a more accurate heat-load measurement (its 15 % noise dominates), less noisy temperature sensors, or additional informative "
+        f"variables such as the cold inlet temperature."),
+      P(f"Because the noise is proportional to the duty, the prediction uncertainty is better expressed in relative terms. A band of "
+        f"±{iv['proportional_band_pct']:.0f} % contains 95 % of the validation records, with {iv['coverage_low_T_proportional'] * 100:.0f} % coverage "
+        f"below 150 °C and {iv['coverage_high_T_proportional'] * 100:.0f} % above 250 °C. A constant band of ±{iv['constant_band_kW']:.0f} kW "
+        f"over-covers at low temperature ({iv['coverage_low_T_constant'] * 100:.0f} %) and under-covers at high temperature "
+        f"({iv['coverage_high_T_constant'] * 100:.0f} %). The proportional band is therefore used in the prototype (Milestone 13).", after=0),
+      CAP("Table", 18, "Attempts to improve the model and the best achievable accuracy (validation set; CV on the training set)."),
+      TABLE(["Variant", "CV RMSE (kW)", "Val. RMSE (kW)", "Val. R²"],
+            [[lab, "–" if pd.isna(imp.loc[k, "CV RMSE"]) else f"{imp.loc[k, 'CV RMSE']:.3f}", f"{imp.loc[k, 'Val RMSE']:.3f}", f"{imp.loc[k, 'Val R2']:.3f}"]
+             for lab, k in [("Tuned model (degree 2, α = 31.6)", "Selected model (baseline)"),
+                            ("Average of the two cold-flow readings", "a. average of the two cold-flow readings"),
+                            ("Hot outlet temperature added", "b. + hot outlet temperature"),
+                            ("Weighted least squares (weights 1/Q̂²)", "c. weighted least squares (weights 1/Q̂²)"),
+                            ("Log-transformed target", "d. log-transformed target"),
+                            ("Gradient boosting, all legitimate inputs", "e. gradient boosting on all legitimate inputs"),
+                            ("ΔT_{lm} added (target leakage, not allowed)", "f. + ΔTlm (TARGET LEAKAGE, not allowed)"),
+                            ("Bayes-optimal predictor, same noisy inputs", "Bayes-optimal, same inputs (ceiling)"),
+                            ("Noise-free inputs (unreachable)", "Noise-free inputs (unreachable)")]],
+            [4426, 1500, 1600, 1500], ["left", "center", "center", "center"]),
       ]
 
 # ================================================================== MILESTONE 12
@@ -251,7 +284,7 @@ B += [H1("11. Milestone 12: Engineering Recommendations"), H2("11.1 Important Va
         f"the duty by about {m12['dQ_dTh_simulator'] * 10:.1f} kW (the model gives {m12['dQ_dTh_model'] * 10:.1f} kW per 10 °C of measured "
         f"temperature, Section 9.3). A required duty should therefore be met primarily by adjusting the hot-stream inlet temperature, within "
         f"the 100–300 °C range covered by the data."),
-      P(f"The cold flow shows strongly diminishing returns in the simulated dataset (Table 18 and Figure 12a). At T_{{h,in}} = 200 °C, 95 % of the duty obtained at 5 kg/s "
+      P(f"The cold flow shows strongly diminishing returns in the simulated dataset (Table 19 and Figure 12a). At T_{{h,in}} = 200 °C, 95 % of the duty obtained at 5 kg/s "
         f"is already reached at {sat200.loc[0.95, 'mc needed, simulator (kg/s)']:.1f} kg/s and 98 % at {sat200.loc[0.98, 'mc needed, simulator (kg/s)']:.1f} kg/s, "
         f"and the marginal gain falls from {marg['1.0 kg/s']:.1f} kW per kg/s at 1 kg/s to {marg['2.0 kg/s']:.1f} kW per kg/s at 2 kg/s and "
         f"{marg['4.0 kg/s']:.1f} kW per kg/s at 4 kg/s. Operation at a cold flow of about 2–2.5 kg/s is therefore recommended. It gives "
@@ -264,7 +297,7 @@ B += [H1("11. Milestone 12: Engineering Recommendations"), H2("11.1 Important Va
         "pumping power by about 94 % ((2/5)³ ≈ 0.06) for a loss of only about 2–3 % of the duty. This estimate is indicative: the actual saving depends on "
         "the pump and system curves, which are not part of the dataset. A higher T_{h,in} increases the duty but also the hot-utility "
         "consumption, so the hot inlet temperature should be no higher than the duty requirement demands.", after=0),
-      CAP("Table", 18, "Cold flow needed to reach a given share of the duty obtained at 5 kg/s (noise-free values of the simulated dataset)."),
+      CAP("Table", 19, "Cold flow needed to reach a given share of the duty obtained at 5 kg/s (noise-free values of the simulated dataset)."),
       TABLE(["Share of duty at 5 kg/s", "T_{h,in} = 100 °C", "T_{h,in} = 200 °C", "T_{h,in} = 300 °C"],
             [[f"{int(s * 100)} %", f"{sat100.loc[s, 'mc needed, simulator (kg/s)']:.2f} kg/s", f"{sat200.loc[s, 'mc needed, simulator (kg/s)']:.2f} kg/s",
               f"{sat300.loc[s, 'mc needed, simulator (kg/s)']:.2f} kg/s"] for s in (0.90, 0.95, 0.98, 0.99)],
@@ -273,7 +306,7 @@ B += [H1("11. Milestone 12: Engineering Recommendations"), H2("11.1 Important Va
       P(f"The decision identified in Milestone 1 is whether the exchanger delivers its expected duty or needs inspection or cleaning. The model "
         f"supports this as a soft sensor: the residual (recorded minus predicted duty) is monitored, and a sustained negative residual indicates a "
         f"loss of performance, for example by fouling. The residual standard deviation is σ_{{r}} = {sig:.1f} kW, so a single reading carries a 95 % "
-        f"band of ±{m12['single_reading_95pct_band_kW']:.0f} kW (about a third of the mean duty) and can reveal only gross faults. Averaging n readings "
+        f"band of ±{m12['single_reading_95pct_band_kW']:.0f} kW (about a third of the mean duty; expressed proportionally, ±{iv['proportional_band_pct']:.0f} %, Section 10.4) and can reveal only gross faults. Averaging n readings "
         f"lowers the smallest detectable sustained loss according to Eq. (18) [18], with a 5 % false-alarm rate and an 80 % detection probability "
         f"(Figure 12b). A 10 % loss of duty can be detected from about {need['10 % loss']} readings, and a 5 % loss from about {need['5 % loss']} readings. "
         f"An EWMA or CUSUM chart of the residual over a moving window of at least about 70 readings is therefore recommended. An alarm should "
@@ -296,13 +329,13 @@ B += [H1("11. Milestone 12: Engineering Recommendations"), H2("11.1 Important Va
       P(f"The data were generated by a process simulator (DWSIM) for a single exchanger of unknown fluid, geometry and fouling state. The "
         f"measurement noise is synthetic Gaussian noise (about 5 % on the inputs and 15 % on the heat load), whereas plant noise may be "
         f"correlated in time, biased or drifting. The model explains R² = {f3(P2['Test R2'])} of the variance of the recorded duty, and individual "
-        f"predictions are uncertain by about ±{2 * P2['Test RMSE']:.0f} kW (95 %). Its temperature sensitivity is biased low by about 14 % "
+        f"predictions are uncertain by about ±{iv['proportional_band_pct']:.0f} % (95 %; about ±{2 * P2['Test RMSE']:.0f} kW at the mean duty, Section 10.4). Its temperature sensitivity is biased low by about 14 % "
         f"(Section 9.3), and it does not represent the steep loss of duty below about 1 kg/s of cold flow accurately. The predictions of this model "
         f"have not been experimentally validated. Before practical use, the predictions must be compared with calibrated duty measurements (energy "
         f"balances on both streams) across the operating envelope, and any reduction of the cold flow should be tested stepwise on the plant "
         f"with monitoring of outlet temperatures and duty."),
       H2("11.5 Summary of Recommendations"),
-      CAP("Table", 19, "Engineering recommendations, their basis and the conditions attached to them."),
+      CAP("Table", 20, "Engineering recommendations, their basis and the conditions attached to them."),
       TABLE(["Recommendation", "Basis", "Condition / validation required"],
             [["Control the duty mainly through T_{h,in} (≈3.3 kW per 10 °C)", "Permutation importance; simulator slope", "Within equipment and fluid temperature limits"],
              ["Operate the cold flow at ≈2–2.5 kg/s instead of up to 5 kg/s", "Saturation of duty above ≈2 kg/s (97–99 % of attainable duty)", "Check cold outlet temperature; trial stepwise on plant"],

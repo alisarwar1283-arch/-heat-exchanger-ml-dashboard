@@ -174,7 +174,8 @@ if HAS_NOMINAL:
     ax[1].scatter(raw[NOM["Q"]], raw[REC["Q"]], s=3, alpha=.3, c="#ff7f0e"); lim = [raw[REC["Q"]].min(), raw[REC["Q"]].max()]
     ax[1].plot(lim, lim, "k--", lw=1); ax[1].set(xlabel="Noise-free heat duty (kW)", ylabel="Recorded heat duty (kW)", title="Sensor noise on the target")
     plt.tight_layout(); plt.show()
-    r2n = r2_score(raw[REC["Q"]], raw[NOM["Q"]]); noise = ((raw[REC["Q"]] - raw[NOM["Q"]]) / raw[NOM["Q"]]).std() * 100
+    ok = raw[[REC["Q"], NOM["Q"]]].dropna()
+    r2n = r2_score(ok[REC["Q"]], ok[NOM["Q"]]); noise = ((ok[REC["Q"]] - ok[NOM["Q"]]) / ok[NOM["Q"]]).std() * 100
     say(f"The recorded duty scatters around the true value with **±{noise:.0f} % noise** (1 standard deviation). Even the *true* duty explains only "
         f"**R² = {r2n:.3f}** of the recorded duty. That is why no model can reach R² close to 1 on this data.")
 else:
@@ -411,7 +412,7 @@ kf = KFold(5, shuffle=True, random_state=SEED); rows = []
 for sname, cols in sets.items():
     for mname, mk in models_t9.items():
         t = time.time(); m = mk().fit(Xtr[cols], ytr); ft = time.time() - t
-        rows.append({"Feature set": sname, "Model": mname, "CV R²": cross_val_score(mk(), Xtr[cols], ytr, cv=kf, scoring="r2").mean(),
+        rows.append({"Feature set": sname, "Model": mname, "CV R²": cross_val_score(mk(), Xtr[cols], ytr, cv=kf, scoring="r2", n_jobs=-1).mean(),
                      "Val R²": r2_score(yva, m.predict(Xva[cols])), "Val RMSE": mean_squared_error(yva, m.predict(Xva[cols])) ** .5, "Fit time (s)": ft})
 t9 = pd.DataFrame(rows); display(t9)
 fig, ax = plt.subplots(1, 2, figsize=(13, 3.8))
@@ -451,7 +452,7 @@ Xtr_s, Xva_s, Xte_s = FE.loc[TR, SELECTED], FE.loc[VA, SELECTED], FE.loc[TE, SEL
 yte = clean.Q[TE]
 rows, FITTED = [], {}
 for name, m in MODELS.items():
-    cv = cross_val_score(m, Xtr_s, ytr, cv=kf, scoring="r2"); m.fit(Xtr_s, ytr); FITTED[name] = m
+    cv = cross_val_score(m, Xtr_s, ytr, cv=kf, scoring="r2", n_jobs=-1); m.fit(Xtr_s, ytr); FITTED[name] = m
     mt, mv = metrics(ytr, m.predict(Xtr_s)), metrics(yva, m.predict(Xva_s))
     rows.append({"Model": name, "CV R² mean": cv.mean(), "CV R² sd": cv.std(), "Train R²": mt["R2"], "Val R²": mv["R2"], "Val RMSE": mv["RMSE"], "Val MAE": mv["MAE"], "R² gap": mt["R2"] - mv["R2"]})
 T11 = pd.DataFrame(rows).sort_values("Val RMSE").reset_index(drop=True)
@@ -665,13 +666,17 @@ Q_DEMO = dashboard_predict(**PREDICT_AT)
 """)
 md("**Interactive version.** Move the sliders (needs a running kernel; in a static export only the result above is shown).")
 code(r"""
-try:
+import os
+if os.environ.get("HX_HEADLESS"):
+    print("Automated (headless) run: sliders are shown when the notebook is opened in Jupyter / VS Code.")
+else:
+  try:
     from ipywidgets import interact, FloatSlider
     interact(lambda Th_in_C, mc_in, mh: dashboard_predict(Th_in_C, mc_in, mh),
              Th_in_C=FloatSlider(value=PREDICT_AT["Th_in_C"], min=60, max=360, step=5, description="T_h,in (°C)", continuous_update=False),
              mc_in=FloatSlider(value=PREDICT_AT["mc_in"], min=0.3, max=5.5, step=0.1, description="ṁ_c,in (kg/s)", continuous_update=False),
              mh=FloatSlider(value=PREDICT_AT["mh"], min=0.8, max=1.2, step=0.01, description="ṁ_h (kg/s)", continuous_update=False))
-except Exception as e:
+  except Exception as e:
     print("Interactive widgets unavailable:", e)
 """)
 md(r"""

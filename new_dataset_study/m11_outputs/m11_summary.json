@@ -1,0 +1,62 @@
+{
+  "m8_best": "Neural Network (MLP)",
+  "poly_grid_best": {
+    "degree": 3,
+    "alpha": 31.622776601683793,
+    "cv_rmse": 192.04888872111962
+  },
+  "gb_best_params": {
+    "learning_rate": 0.08592225728587434,
+    "max_depth": 7,
+    "min_samples_leaf": 31,
+    "n_estimators": 442,
+    "subsample": 0.8553314448428937
+  },
+  "rf_best_params": {
+    "max_depth": 10,
+    "max_features": 5,
+    "min_samples_leaf": 2
+  },
+  "mlp_best_params": {
+    "regressor__model__alpha": 0.07852755494724252,
+    "regressor__model__batch_size": 512,
+    "regressor__model__hidden_layer_sizes": [
+      128,
+      64
+    ],
+    "regressor__model__learning_rate_init": 0.001746004011812955
+  },
+  "final_model": "Gradient boosting",
+  "final_stage": "After + log target",
+  "final_params": "learning_rate = 0.0859, max_depth = 7, min_samples_leaf = 31, n_estimators = 442, subsample = 0.855, log(Q) target",
+  "test_before": {
+    "MAE": 104.55528448116549,
+    "MSE": 41668.09001832238,
+    "RMSE": 204.12763168743808,
+    "R2": 0.9588755355210556,
+    "MAPE": 26.50310208008392,
+    "MedAPE": 10.142567169553134,
+    "nRMSE": 0.20279167753866117,
+    "nMAE": 0.11329146232505855
+  },
+  "test_after": {
+    "MAE": 97.40537947208529,
+    "MSE": 40365.1969086334,
+    "RMSE": 200.91091784329043,
+    "R2": 0.9601614303481453,
+    "MAPE": 13.742200754375348,
+    "MedAPE": 8.25635403227966,
+    "nRMSE": 0.19959601612220296,
+    "nMAE": 0.10554414282816718
+  },
+  "test_all_features_disclosed": {
+    "MAE": 106.90001616595612,
+    "MSE": 43915.367770269615,
+    "RMSE": 209.55993837150652,
+    "R2": 0.9566575770294704,
+    "MAPE": 33.161038511705726,
+    "MedAPE": 9.97527505242496,
+    "nRMSE": 0.20818843140417184,
+    "nMAE": 0.11583210943484362
+  }
+}

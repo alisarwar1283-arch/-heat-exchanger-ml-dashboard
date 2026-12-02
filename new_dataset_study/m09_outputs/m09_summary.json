@@ -1,0 +1,114 @@
+{
+  "selected_model": "Neural Network (MLP)",
+  "features": [
+    "Qmax",
+    "Qmax_x_eps",
+    "log_Qmax",
+    "m1",
+    "C1",
+    "A_per_plate",
+    "Thickness",
+    "cp1",
+    "Cmin",
+    "Cmax",
+    "m2",
+    "cp2",
+    "Cr",
+    "NP",
+    "eps_proxy",
+    "A_per_Cmin",
+    "dTmax",
+    "Temp2In",
+    "Temp1In",
+    "A"
+  ],
+  "test_metrics": {
+    "MAE": 104.55528448116549,
+    "MSE": 41668.09001832238,
+    "RMSE": 204.12763168743808,
+    "R2": 0.9588755355210556,
+    "MAPE": 26.50310208008392,
+    "MedAPE": 10.142567169553134,
+    "nRMSE": 0.20279167753866117,
+    "nMAE": 0.11329146232505855
+  },
+  "bootstrap_95ci": {
+    "RMSE": [
+      182.13104800845997,
+      237.817897491017
+    ],
+    "R2": [
+      0.945055460970689,
+      0.9674722508655108
+    ],
+    "MAE": [
+      101.1682126515963,
+      108.4717400723271
+    ],
+    "RMSE(best) - RMSE(SVR (RBF))": [
+      -23.044228745411225,
+      -2.3833604912654205
+    ],
+    "RMSE(best) - RMSE(linear)": [
+      -106.93342919388826,
+      -80.73160790901183
+    ]
+  },
+  "flag_sensitivity": {
+    "val_RMSE_all_records": 194.93700343136578,
+    "val_RMSE_without_flagged": 197.48381960584402,
+    "n_flagged_train": 1238
+  },
+  "residuals": {
+    "mean": 0.05834719463925372,
+    "std": 204.1391050609273,
+    "corr(residual, prediction)": -0.0677543111633388,
+    "|APE| <= 5 %": 27.00787401574803,
+    "|APE| <= 10 %": 49.65129358830146,
+    "|APE| <= 20 %": 74.93813273340832
+  },
+  "val_reproduction": [
+    {
+      "Model": "Linear Regression",
+      "Val RMSE": 289.85952126220815,
+      "M8 Val RMSE": 289.85952126220815,
+      "Matches M8": true
+    },
+    {
+      "Model": "Polynomial Regression (deg 2)",
+      "Val RMSE": 207.49795240073948,
+      "M8 Val RMSE": 207.49795240073948,
+      "Matches M8": true
+    },
+    {
+      "Model": "Decision Tree",
+      "Val RMSE": 321.06629155200835,
+      "M8 Val RMSE": 321.06629155200835,
+      "Matches M8": true
+    },
+    {
+      "Model": "Random Forest",
+      "Val RMSE": 212.0880213120204,
+      "M8 Val RMSE": 212.0880213120204,
+      "Matches M8": true
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Val RMSE": 215.783693015494,
+      "M8 Val RMSE": 215.783693015494,
+      "Matches M8": true
+    },
+    {
+      "Model": "SVR (RBF)",
+      "Val RMSE": 199.1913164161363,
+      "M8 Val RMSE": 199.1913164161363,
+      "Matches M8": true
+    },
+    {
+      "Model": "Neural Network (MLP)",
+      "Val RMSE": 194.93700343136578,
+      "M8 Val RMSE": 194.93700343136575,
+      "Matches M8": true
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "bayes_ceiling_validation": {
+    "val_noisy_RMSE": 17.883450681614164,
+    "val_noisy_R2": 0.4902367866218854,
+    "val_clean_RMSE": 6.735064656787414,
+    "val_clean_R2": 0.8779119419515653
+  },
+  "relative_label_noise": {
+    "hx_1_heat_load_kw": 0.15005955898897588,
+    "hx_1_logarithmic_mean_temperature_difference_lmtd_k": 0.09975608812010756
+  },
+  "physics_label_weights": {
+    "Q_noisy": 0.30648408163922813,
+    "LMTD_noisy": 0.693515918360772
+  },
+  "physics_check": {
+    "clean_Q_equals_clean_LMTD": true,
+    "cold_outlet_temperature_constant_K": 2011.51,
+    "share_rows_hot_outlet_above_hot_inlet": 0.0206,
+    "corr_clean_Q_vs_mh_cp_dT_hot": 0.9871261890572015,
+    "hot_outlet_noise_sd_K": 36.45244506004976,
+    "clean_hot_dT_sd_K": 62.82611211490701,
+    "note": "Cold-side balance m*cp*dT is unusable (cold outlet is a constant 2011.5 K). The hot-side balance tracks Q on clean data (corr ~0.99), but the noisy hot-outlet reading has ~36 K noise against a ~63 K spread of dT, and adding it as an input (arms C/D) did not beat the 2-input models. Q = UA*LMTD (UA = 1 kW/K) holds exactly, so it is used as label denoising in arm E."
+  }
+}

@@ -1,0 +1,18 @@
+features: ['Qmax', 'Qmax_x_eps', 'log_Qmax', 'm1', 'C1'] | sizes: 41484 8889
+Linear Regression                CV 0.9052  trainR2 0.9054  valR2 0.8968  RMSE 316.7  MedAPE 18.6%  fit 0.0s
+Polynomial Regression (deg 2)    CV 0.9261  trainR2 0.9267  valR2 0.9187  RMSE 281.1  MedAPE 15.6%  fit 0.1s
+Decision Tree                    CV 0.8915  trainR2 0.8992  valR2 0.8816  RMSE 339.2  MedAPE 19.3%  fit 0.1s
+Random Forest                    CV 0.9261  trainR2 0.9503  valR2 0.9201  RMSE 278.6  MedAPE 14.1%  fit 2.2s
+Gradient Boosting                CV 0.9185  trainR2 0.9259  valR2 0.9112  RMSE 293.7  MedAPE 16.0%  fit 13.2s
+SVR (RBF)                        CV 0.9267  trainR2 0.9290  valR2 0.9212  RMSE 276.6  MedAPE 15.6%  fit 19.9s
+Neural Network (MLP)             CV 0.9319  trainR2 0.9337  valR2 0.9265  RMSE 267.2  MedAPE 14.3%  fit 3.9s
+baseline (train mean): {'MAE': 677.197, 'MSE': 971723.958, 'RMSE': 985.761, 'R2': -0.0, 'MAPE': 546.934, 'MedAPE': 69.412, 'nRMSE': 1.0, 'nMAE': 0.74}
+BEST (by validation RMSE): Neural Network (MLP)
+                           Model  CV R2 mean  CV R2 std  Train R2  Train RMSE  Val R2  Val RMSE   Val MAE  Val MAPE %  Val MedAPE %  Val nRMSE  R2 gap (train-val)  Fit time (s)  CV time (s)
+0           Neural Network (MLP)      0.9319     0.0023    0.9337    260.2096  0.9265  267.2376  155.6152     26.5963       14.3340     0.2711              0.0072        3.8684       5.1190
+1                      SVR (RBF)      0.9267     0.0024    0.9290    269.2613  0.9212  276.6257  155.3442     48.9989       15.5707     0.2806              0.0078       19.9003      16.0149
+2                  Random Forest      0.9261     0.0026    0.9503    225.2509  0.9201  278.6362  158.4963     22.2804       14.1305     0.2827              0.0302        2.2128       7.6691
+3  Polynomial Regression (deg 2)      0.9261     0.0027    0.9267    273.7014  0.9187  281.1302  165.4225     32.0534       15.5735     0.2852              0.0080        0.0577       0.1071
+4              Gradient Boosting      0.9185     0.0031    0.9259    275.1160  0.9112  293.7181  174.3900     38.5499       15.9941     0.2980              0.0147       13.2406      10.7468
+5              Linear Regression      0.9052     0.0042    0.9054    310.9602  0.8968  316.6773  189.4385     98.8623       18.6312     0.3213              0.0086        0.0122       0.8746
+6                  Decision Tree      0.8915     0.0037    0.8992    320.9017  0.8816  339.1690  201.1067     46.8723       19.2509     0.3441              0.0176        0.1217       0.2018

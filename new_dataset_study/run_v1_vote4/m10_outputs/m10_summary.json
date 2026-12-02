@@ -1,0 +1,62 @@
+{
+  "model": "Neural Network (MLP)",
+  "features": [
+    "Qmax",
+    "Qmax_x_eps",
+    "log_Qmax",
+    "m1",
+    "C1"
+  ],
+  "importance": [
+    {
+      "Feature": "Qmax_x_eps",
+      "RMSE increase (kW)": 910.5434187265712,
+      "sd": 7.514766674311559
+    },
+    {
+      "Feature": "m1",
+      "RMSE increase (kW)": 595.375719719984,
+      "sd": 8.582954924373647
+    },
+    {
+      "Feature": "C1",
+      "RMSE increase (kW)": 375.09885023137014,
+      "sd": 2.542855885658101
+    },
+    {
+      "Feature": "Qmax",
+      "RMSE increase (kW)": 336.00791029288956,
+      "sd": 3.8174866856363106
+    },
+    {
+      "Feature": "log_Qmax",
+      "RMSE increase (kW)": 65.53716148641341,
+      "sd": 2.386215693613156
+    }
+  ],
+  "reference_point": {
+    "Temp1In": 60.0,
+    "Temp2In": 57.0,
+    "m1": 20.309,
+    "m2": 29.882999,
+    "A": 71.919998,
+    "NP": 178.0,
+    "Thickness": 0.39999998
+  },
+  "monotonic_share": {
+    "m1": 0.6153846153846154,
+    "m2": 1.0,
+    "dT": 1.0,
+    "A": 0.9743589743589743
+  },
+  "gains": {
+    "dQ/dm1 low flow (kW per kg/s)": 132.1075404780228,
+    "dQ/dm1 high flow (kW per kg/s)": -29.231277664035872,
+    "dQ/dA small A (kW per m2)": 30.867606511214774,
+    "dQ/dA large A (kW per m2)": 0.023175729234556457,
+    "dQ/d(dT) (kW per K)": 73.37664318785225,
+    "water/oil ratio at median m1": 2.6187748760414586
+  },
+  "water_code": 1,
+  "oil_code": 16
+}

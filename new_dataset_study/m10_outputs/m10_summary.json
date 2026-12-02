@@ -1,0 +1,152 @@
+{
+  "model": "Neural Network (MLP)",
+  "features": [
+    "Qmax",
+    "Qmax_x_eps",
+    "log_Qmax",
+    "m1",
+    "C1",
+    "A_per_plate",
+    "Thickness",
+    "cp1",
+    "Cmin",
+    "Cmax",
+    "m2",
+    "cp2",
+    "Cr",
+    "NP",
+    "eps_proxy",
+    "A_per_Cmin",
+    "dTmax",
+    "Temp2In",
+    "Temp1In",
+    "A"
+  ],
+  "importance": [
+    {
+      "Feature": "Qmax",
+      "RMSE increase (kW)": 469.2607974552511,
+      "sd": 2.6284550390908787
+    },
+    {
+      "Feature": "Qmax_x_eps",
+      "RMSE increase (kW)": 333.5371114464923,
+      "sd": 3.6420095714320713
+    },
+    {
+      "Feature": "cp1",
+      "RMSE increase (kW)": 226.52843102228718,
+      "sd": 3.587005667596584
+    },
+    {
+      "Feature": "cp2",
+      "RMSE increase (kW)": 170.82653180790922,
+      "sd": 5.178202910159175
+    },
+    {
+      "Feature": "m1",
+      "RMSE increase (kW)": 157.41498382094161,
+      "sd": 4.756902937829488
+    },
+    {
+      "Feature": "eps_proxy",
+      "RMSE increase (kW)": 108.47631267532479,
+      "sd": 1.7374934903708918
+    },
+    {
+      "Feature": "log_Qmax",
+      "RMSE increase (kW)": 98.66435658858171,
+      "sd": 3.601124402884127
+    },
+    {
+      "Feature": "Cmin",
+      "RMSE increase (kW)": 86.11651997585025,
+      "sd": 2.0719424066318815
+    },
+    {
+      "Feature": "m2",
+      "RMSE increase (kW)": 64.23268699019748,
+      "sd": 3.2921873413111893
+    },
+    {
+      "Feature": "A_per_plate",
+      "RMSE increase (kW)": 60.406494294114694,
+      "sd": 2.447975697153359
+    },
+    {
+      "Feature": "A",
+      "RMSE increase (kW)": 60.12437258135526,
+      "sd": 2.3500116138673555
+    },
+    {
+      "Feature": "NP",
+      "RMSE increase (kW)": 50.04829542190819,
+      "sd": 1.7563121885699122
+    },
+    {
+      "Feature": "Cmax",
+      "RMSE increase (kW)": 49.34962738235819,
+      "sd": 1.866675402636568
+    },
+    {
+      "Feature": "C1",
+      "RMSE increase (kW)": 48.5674679848697,
+      "sd": 2.6550104783966466
+    },
+    {
+      "Feature": "Thickness",
+      "RMSE increase (kW)": 47.399680732019334,
+      "sd": 2.8534901849746803
+    },
+    {
+      "Feature": "Cr",
+      "RMSE increase (kW)": 30.403849713194006,
+      "sd": 1.743205282413452
+    },
+    {
+      "Feature": "dTmax",
+      "RMSE increase (kW)": 21.13613164951442,
+      "sd": 0.8574929293956903
+    },
+    {
+      "Feature": "Temp2In",
+      "RMSE increase (kW)": 9.475258779902907,
+      "sd": 0.6901021256664848
+    },
+    {
+      "Feature": "A_per_Cmin",
+      "RMSE increase (kW)": 8.800178213835844,
+      "sd": 0.5516314016156284
+    },
+    {
+      "Feature": "Temp1In",
+      "RMSE increase (kW)": 6.027918770098805,
+      "sd": 0.5674623175086002
+    }
+  ],
+  "reference_point": {
+    "Temp1In": 60.0,
+    "Temp2In": 57.0,
+    "m1": 20.309,
+    "m2": 29.882999,
+    "A": 71.919998,
+    "NP": 178.0,
+    "Thickness": 0.39999998
+  },
+  "monotonic_share": {
+    "m1": 0.7692307692307693,
+    "m2": 0.9743589743589743,
+    "dT": 1.0,
+    "A": 0.9743589743589743
+  },
+  "gains": {
+    "dQ/dm1 low flow (kW per kg/s)": 202.07346537532044,
+    "dQ/dm1 high flow (kW per kg/s)": -18.935079294583005,
+    "dQ/dA small A (kW per m2)": 32.512465368065044,
+    "dQ/dA large A (kW per m2)": 1.4585576460004641,
+    "dQ/d(dT) (kW per K)": 81.63390671611089,
+    "water/oil ratio at median m1": 2.6939059174947193
+  },
+  "water_code": 1,
+  "oil_code": 16
+}

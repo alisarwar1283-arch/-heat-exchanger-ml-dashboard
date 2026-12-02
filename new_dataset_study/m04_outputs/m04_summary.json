@@ -1,0 +1,25 @@
+{
+  "rows_in": 59265,
+  "missing_values": 0,
+  "exact_duplicates_removed": 2,
+  "duplicates_on_inputs_after": 0,
+  "physically_invalid_removed": 0,
+  "flags": {
+    "Flag_EnergyBalance": 1,
+    "Flag_Thickness": 1,
+    "Flag_TargetOutlier": 1712,
+    "Flag_InputOutlier": 506,
+    "Flag_Any": 1760
+  },
+  "rows_out": 59263,
+  "split_sizes": {
+    "Train": 41484,
+    "Test": 8890,
+    "Validation": 8889
+  },
+  "Q_mean_by_split": {
+    "Test": 922.8875886620034,
+    "Train": 922.2800750461874,
+    "Validation": 915.6321516795895
+  }
+}

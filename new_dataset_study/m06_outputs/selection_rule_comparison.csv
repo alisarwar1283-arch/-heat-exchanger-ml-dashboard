@@ -1,0 +1,6 @@
+Rule,n,Features,CV RMSE Neural Network (MLP),CV RMSE Random Forest,CV RMSE (mean)
+all candidates (pruned),20,"Qmax, Qmax_x_eps, log_Qmax, m1, C1, A_per_plate, Thickness, cp1, Cmin, Cmax, m2, cp2, Cr, NP, eps_proxy, A_per_Cmin, dTmax, Temp2In, Temp1In, A",194.31390864192323,207.701176984805,201.00754281336413
+>= 3 votes + geometry kept,11,"Qmax, Qmax_x_eps, log_Qmax, m1, C1, A_per_plate, Thickness, cp1, Cmin, NP, A",227.8993251007355,229.27283432434805,228.5860797125418
+>= 3 votes,9,"Qmax, Qmax_x_eps, log_Qmax, m1, C1, A_per_plate, Thickness, cp1, Cmin",229.41864676878157,230.60905777232648,230.01385227055403
+>= 4 votes + geometry kept,9,"Qmax, Qmax_x_eps, log_Qmax, m1, C1, A_per_plate, Thickness, NP, A",231.75128847900336,235.53151593820834,233.64140220860585
+v1: >= 4 votes,5,"Qmax, Qmax_x_eps, log_Qmax, m1, C1",263.6447866194804,274.6032162457253,269.1240014326029
