@@ -1,0 +1,48 @@
+{
+  "poly_grid_best": {
+    "degree": 2,
+    "alpha": 31.622776601683793,
+    "cv_rmse": 17.881534117550185
+  },
+  "poly_one_se": {
+    "degree": 1,
+    "alpha": 1000.0,
+    "cv_rmse": 18.036944804812503
+  },
+  "gb_best_params": {
+    "learning_rate": 0.018611463105129136,
+    "max_depth": 1,
+    "min_samples_leaf": 133,
+    "n_estimators": 426,
+    "subsample": 0.8238450602706812
+  },
+  "rf_best_params": {
+    "max_depth": 12,
+    "max_features": 2,
+    "min_samples_leaf": 219
+  },
+  "final_model": "Polynomial ridge",
+  "final_params": "degree 2, \u03b1 = 31.6",
+  "flexible_model_selected": false,
+  "test_before": {
+    "MAE": 14.203682720683329,
+    "MSE": 324.7807146101813,
+    "RMSE": 18.021673468637182,
+    "R2": 0.5143167253970292,
+    "MAPE": 13.9505937088206
+  },
+  "test_after": {
+    "MAE": 14.210022413678342,
+    "MSE": 324.9969648174733,
+    "RMSE": 18.02767219630625,
+    "R2": 0.5139933407128825,
+    "MAPE": 13.959205573085907
+  },
+  "test_one_se_variant_disclosed": {
+    "MAE": 14.46281349212321,
+    "MSE": 334.1953236143826,
+    "RMSE": 18.281009917791266,
+    "R2": 0.5002379395437643,
+    "MAPE": 14.282171481174885
+  }
+}

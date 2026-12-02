@@ -1,0 +1,152 @@
+{
+  "cold_flow_saturation": [
+    {
+      "Th,in (\u00b0C)": 100.0,
+      "Share of duty at 5 kg/s": 0.9,
+      "mc needed, simulator (kg/s)": 0.863636,
+      "mc needed, model (kg/s)": 0.5
+    },
+    {
+      "Th,in (\u00b0C)": 100.0,
+      "Share of duty at 5 kg/s": 0.95,
+      "mc needed, simulator (kg/s)": 1.5,
+      "mc needed, model (kg/s)": 1.04545
+    },
+    {
+      "Th,in (\u00b0C)": 100.0,
+      "Share of duty at 5 kg/s": 0.98,
+      "mc needed, simulator (kg/s)": 2.59091,
+      "mc needed, model (kg/s)": 1.95455
+    },
+    {
+      "Th,in (\u00b0C)": 100.0,
+      "Share of duty at 5 kg/s": 0.99,
+      "mc needed, simulator (kg/s)": 3.45455,
+      "mc needed, model (kg/s)": 2.59091
+    },
+    {
+      "Th,in (\u00b0C)": 200.0,
+      "Share of duty at 5 kg/s": 0.9,
+      "mc needed, simulator (kg/s)": 0.636364,
+      "mc needed, model (kg/s)": 0.545455
+    },
+    {
+      "Th,in (\u00b0C)": 200.0,
+      "Share of duty at 5 kg/s": 0.95,
+      "mc needed, simulator (kg/s)": 1.18182,
+      "mc needed, model (kg/s)": 1.22727
+    },
+    {
+      "Th,in (\u00b0C)": 200.0,
+      "Share of duty at 5 kg/s": 0.98,
+      "mc needed, simulator (kg/s)": 2.18182,
+      "mc needed, model (kg/s)": 2.13636
+    },
+    {
+      "Th,in (\u00b0C)": 200.0,
+      "Share of duty at 5 kg/s": 0.99,
+      "mc needed, simulator (kg/s)": 3.04545,
+      "mc needed, model (kg/s)": 2.77273
+    },
+    {
+      "Th,in (\u00b0C)": 300.0,
+      "Share of duty at 5 kg/s": 0.9,
+      "mc needed, simulator (kg/s)": 0.545455,
+      "mc needed, model (kg/s)": 0.5
+    },
+    {
+      "Th,in (\u00b0C)": 300.0,
+      "Share of duty at 5 kg/s": 0.95,
+      "mc needed, simulator (kg/s)": 1.0,
+      "mc needed, model (kg/s)": 1.09091
+    },
+    {
+      "Th,in (\u00b0C)": 300.0,
+      "Share of duty at 5 kg/s": 0.98,
+      "mc needed, simulator (kg/s)": 1.95455,
+      "mc needed, model (kg/s)": 2.0
+    },
+    {
+      "Th,in (\u00b0C)": 300.0,
+      "Share of duty at 5 kg/s": 0.99,
+      "mc needed, simulator (kg/s)": 2.81818,
+      "mc needed, model (kg/s)": 2.63636
+    }
+  ],
+  "marginal_dQ_dmc_200C": {
+    "0.5 kg/s": 26.08073919260785,
+    "1.0 kg/s": 7.898319170516515,
+    "1.5 kg/s": 3.6413641364135856,
+    "2.0 kg/s": 2.0792079207917595,
+    "3.0 kg/s": 0.9350935093511907,
+    "4.0 kg/s": 0.5280528052808222,
+    "5.0 kg/s": 0.3520352035201587
+  },
+  "dQ_dTh_simulator": 0.32503251069539935,
+  "dQ_dTh_model": 0.28641685007948736,
+  "residual_sd_validation": 17.888115675959515,
+  "single_reading_95pct_band_kW": 35.06006247616701,
+  "readings_needed": {
+    "5 % loss": 68,
+    "10 % loss": 17
+  },
+  "detection_limits": [
+    {
+      "Readings averaged n": 1,
+      "Detectable duty loss (kW)": 44.47834993042552,
+      "Share of mean duty (%)": 41.19335779365485
+    },
+    {
+      "Readings averaged n": 5,
+      "Detectable duty loss (kW)": 19.8913227942909,
+      "Share of mean duty (%)": 18.422229649616597
+    },
+    {
+      "Readings averaged n": 10,
+      "Detectable duty loss (kW)": 14.06528923461364,
+      "Share of mean duty (%)": 13.02648350981977
+    },
+    {
+      "Readings averaged n": 20,
+      "Detectable duty loss (kW)": 9.94566139714545,
+      "Share of mean duty (%)": 9.211114824808298
+    },
+    {
+      "Readings averaged n": 50,
+      "Detectable duty loss (kW)": 6.290188570358418,
+      "Share of mean duty (%)": 5.825620527147411
+    },
+    {
+      "Readings averaged n": 100,
+      "Detectable duty loss (kW)": 4.4478349930425525,
+      "Share of mean duty (%)": 4.119335779365485
+    },
+    {
+      "Readings averaged n": 200,
+      "Detectable duty loss (kW)": 3.145094285179209,
+      "Share of mean duty (%)": 2.9128102635737054
+    }
+  ],
+  "envelope_0p5_99p5": {
+    "Th_in_C": [
+      77.22134029607413,
+      337.2727407304628
+    ],
+    "mc_in_kg_s": [
+      0.5008776965416167,
+      5.227814783241128
+    ],
+    "mh_kg_s": [
+      0.8717767884006971,
+      1.1294522384894594
+    ],
+    "Ph_bar": [
+      4.343877964005602,
+      5.640589004571872
+    ],
+    "Pc_bar": [
+      0.8747370920742308,
+      1.1283248069923477
+    ]
+  }
+}

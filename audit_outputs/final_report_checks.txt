@@ -1,0 +1,72 @@
+[PASS] document.xml well-formed
+[PASS] all images resolve -- 12 images
+[PASS] docPr ids unique
+[PASS] TOC field present
+[PASS] updateFields set
+[PASS] no section breaks inside the body
+[PASS] Eq. (1) unique
+[PASS] Eq. (2) unique
+[PASS] Table 1 unique
+[PASS] Table 2 unique
+[PASS] Table 3 unique
+[PASS] Table 4 unique
+[PASS] Figure 1 unique
+[PASS] Eq. (3) unique
+[PASS] Eq. (4) unique
+[PASS] Figure 2 unique
+[PASS] Table 5 unique
+[PASS] Figure 3 unique
+[PASS] Figure 4 unique
+[PASS] Table 6 unique
+[PASS] Eq. (5) unique
+[PASS] Eq. (6) unique
+[PASS] Eq. (7) unique
+[PASS] Eq. (8) unique
+[PASS] Eq. (9) unique
+[PASS] Eq. (10) unique
+[PASS] Eq. (11) unique
+[PASS] Table 7 unique
+[PASS] Eq. (12) unique
+[PASS] Table 8 unique
+[PASS] Table 9 unique
+[PASS] Figure 5 unique
+[PASS] Table 10 unique
+[PASS] Table 11 unique
+[PASS] Eq. (13) unique
+[PASS] Eq. (14) unique
+[PASS] Table 12 unique
+[PASS] Figure 6 unique
+[PASS] Eq. (15) unique
+[PASS] Eq. (16) unique
+[PASS] Eq. (17) unique
+[PASS] Table 13 unique
+[PASS] Figure 7 unique
+[PASS] Figure 8 unique
+[PASS] Table 14 unique
+[PASS] Table 15 unique
+[PASS] Eq. (18) unique
+[PASS] Table 16 unique
+[PASS] Figure 9 unique
+[PASS] Eq. (19) unique
+[PASS] Table 17 unique
+[PASS] Figure 10 unique
+[PASS] Table 18 unique
+[PASS] Figure 11 unique
+[PASS] Table 19 unique
+[PASS] Eq. (20) unique
+[PASS] Figure 12 unique
+[PASS] Table 20 unique
+[PASS] chapters 1-12 in order + References -- 1. Milestone 1: Problem Definition; 2. Milestone 2: Data Collection; 3. Milestone 3: Data Understanding and Exploratory Data Analysis; 4. Milestone 4: Data Preprocessing; 5. Milestone 5: Feature Engineering; 6. Milestone 6: Feature Selection; 7. Milestone 7: Model Selection; 8. Milestone 8: Model Training; 9. Milestone 9: Model Evaluation; 10. Milestone 10: Model Interpretation; 11. Milestone 11: Hyperparameter Optimization; 12. Milestone 12: Engineering Recommendations; References
+[PASS] Table numbers sequential 1-20 -- [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+[PASS] Figure numbers sequential 1-12 -- [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+[PASS] Eq numbers sequential 1-20 -- [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+[PASS] caption fields: \r value equals cached number
+[PASS] same number of cross-references as in the sources -- 84 vs 84
+[PASS] every cross-reference resolves to the same target as in the source -- 84 references
+[PASS] Milestone 1 references resolve to Milestone 1 items -- [('Eq', '1'), ('Eq', '2'), ('Table', '1')]
+[PASS] run-level renumbering equals paragraph-level renumbering -- 57 paragraphs
+[PASS] Milestone 1 text matches the PDF (word level) -- 8 differences, only chapter heading/numbering and page numbers
+[PASS] references listed once, 1-18 -- [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+[PASS] citations in first-appearance order, all listed refs cited -- [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18]
+
+0 failed

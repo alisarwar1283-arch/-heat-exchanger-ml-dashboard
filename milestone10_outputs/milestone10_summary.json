@@ -1,0 +1,158 @@
+{
+  "validation_rmse": 17.882349907230733,
+  "measurement_noise": {
+    "Th_in": {
+      "noise_sd": 23.940814620432374,
+      "relative_noise_sd": 0.050173119025170174,
+      "reliability_ratio": 0.8606588138595028
+    },
+    "mc_in": {
+      "noise_sd": 0.15160776362178638,
+      "relative_noise_sd": 0.05005051257809502,
+      "reliability_ratio": 0.9879024221499071
+    },
+    "Q": {
+      "noise_sd": 16.4276760107805,
+      "relative_noise_sd": 0.15005955898897588,
+      "reliability_ratio": 0.5833196620492846
+    },
+    "expected_attenuated_slope_kW_per_C": 0.2779590233330035
+  },
+  "feature_perm_importance": {
+    "Th_in_C": [
+      7.077749171292985,
+      0.2532297276906753
+    ],
+    "Th_sq": [
+      0.14734810091672243,
+      0.04024454561744287
+    ],
+    "Th_x_sat": [
+      2.383571371122869,
+      0.16797916579890168
+    ]
+  },
+  "physical_perm_importance": {
+    "Th_in_C": [
+      12.741178216170605,
+      0.4510685270023463
+    ],
+    "mc_in_kg_s": [
+      0.3793736989767184,
+      0.07090659897616385
+    ],
+    "mh_kg_s": [
+      0.0031167269737571485,
+      0.005874500736272783
+    ],
+    "Ph_bar": [
+      0.0,
+      0.0
+    ],
+    "Pc_bar": [
+      0.0,
+      0.0
+    ]
+  },
+  "poly_coefficients": {
+    "Th_in_C": 12.853702732062866,
+    "Th_x_sat": 6.69711725816816,
+    "Th_in_C Th_sq": -2.446057960132588,
+    "Th_in_C Th_x_sat": -1.6178219684691826,
+    "Th_sq^2": 0.7058741475247011,
+    "Th_in_C^2": -0.494035120048728,
+    "Th_sq Th_x_sat": 0.18976636152274806,
+    "Th_sq": -0.1882976730931475,
+    "Th_x_sat^2": -0.01370360214530504
+  },
+  "linear_model_physical_units": {
+    "b0": 56.10628400184472,
+    "b_Th_in_C": 0.19657017714065708,
+    "b_Th_sq": -0.0004829695437328642,
+    "b_Th_x_sat": 0.09393709344088957
+  },
+  "surface_vs_simulator": {
+    "RMSE model vs simulator grid (kW)": 2.510169772448237,
+    "max |error| (kW)": 11.745705267529345,
+    "RMSE for mc >= 1 kg/s (kW)": 2.3846062255481737,
+    "RMSE for mc < 1 kg/s (kW)": 3.3576284774596306
+  },
+  "sensitivity": [
+    {
+      "mc,in (kg/s)": 0.5,
+      "dQ/dTh simulator (kW/\u00b0C)": 0.31742887916153617,
+      "dQ/dTh model (kW/\u00b0C)": 0.26907631537674465
+    },
+    {
+      "mc,in (kg/s)": 1.0,
+      "dQ/dTh simulator (kW/\u00b0C)": 0.32268743675845685,
+      "dQ/dTh model (kW/\u00b0C)": 0.2787048646675826
+    },
+    {
+      "mc,in (kg/s)": 2.0,
+      "dQ/dTh simulator (kW/\u00b0C)": 0.32515943458388663,
+      "dQ/dTh model (kW/\u00b0C)": 0.28796277039913326
+    },
+    {
+      "mc,in (kg/s)": 5.0,
+      "dQ/dTh simulator (kW/\u00b0C)": 0.326567283492533,
+      "dQ/dTh model (kW/\u00b0C)": 0.29302974664796316
+    }
+  ],
+  "cold_flow_gain": [
+    {
+      "Th,in (\u00b0C)": 100.0,
+      "mc,in step (kg/s)": "0.5-1.5",
+      "\u0394Q simulator (kW)": 9.3155,
+      "\u0394Q model (kW)": 4.3953780110676774
+    },
+    {
+      "Th,in (\u00b0C)": 100.0,
+      "mc,in step (kg/s)": "1.5-3.0",
+      "\u0394Q simulator (kW)": 2.5934000000000026,
+      "\u0394Q model (kW)": 1.9854802125636013
+    },
+    {
+      "Th,in (\u00b0C)": 100.0,
+      "mc,in step (kg/s)": "3.0-5.0",
+      "\u0394Q simulator (kW)": 1.068799999999996,
+      "\u0394Q model (kW)": 0.49291696623626535
+    },
+    {
+      "Th,in (\u00b0C)": 200.0,
+      "mc,in step (kg/s)": "0.5-1.5",
+      "\u0394Q simulator (kW)": 10.134299999999996,
+      "\u0394Q model (kW)": 7.202201304016512
+    },
+    {
+      "Th,in (\u00b0C)": 200.0,
+      "mc,in step (kg/s)": "1.5-3.0",
+      "\u0394Q simulator (kW)": 2.777000000000001,
+      "\u0394Q model (kW)": 3.2467950917416033
+    },
+    {
+      "Th,in (\u00b0C)": 200.0,
+      "mc,in step (kg/s)": "3.0-5.0",
+      "\u0394Q simulator (kW)": 1.1389999999999958,
+      "\u0394Q model (kW)": 0.8054160159193628
+    },
+    {
+      "Th,in (\u00b0C)": 300.0,
+      "mc,in step (kg/s)": "0.5-1.5",
+      "\u0394Q simulator (kW)": 10.698000000000008,
+      "\u0394Q model (kW)": 7.62627517823428
+    },
+    {
+      "Th,in (\u00b0C)": 300.0,
+      "mc,in step (kg/s)": "1.5-3.0",
+      "\u0394Q simulator (kW)": 2.9129999999999825,
+      "\u0394Q model (kW)": 3.4243471643802934
+    },
+    {
+      "Th,in (\u00b0C)": 300.0,
+      "mc,in step (kg/s)": "3.0-5.0",
+      "\u0394Q simulator (kW)": 1.1910000000000025,
+      "\u0394Q model (kW)": 0.8481416578590029
+    }
+  ]
+}

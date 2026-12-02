@@ -1,0 +1,103 @@
+{
+  "selected_model": "Polynomial Regression (deg 2)",
+  "test_metrics": {
+    "MAE": 14.203682720683329,
+    "MSE": 324.7807146101813,
+    "RMSE": 18.021673468637182,
+    "R2": 0.5143167253970292,
+    "MAPE": 13.9505937088206
+  },
+  "noise_ceiling_test": {
+    "MAE": 12.886504556914739,
+    "MSE": 267.80800632473125,
+    "RMSE": 16.364840552988326,
+    "R2": 0.5995147999079773,
+    "MAPE": 12.619169417067033
+  },
+  "bootstrap_95ci": {
+    "RMSE": [
+      17.365853243168768,
+      18.643202264001925
+    ],
+    "R2": [
+      0.4800887455495843,
+      0.5440068619120647
+    ],
+    "MAE": [
+      13.648035989838615,
+      14.742145680086699
+    ],
+    "RMSE(poly) - RMSE(linear)": [
+      -0.2385895115982085,
+      -0.07554160965256716
+    ],
+    "RMSE(poly) - RMSE(random forest)": [
+      -0.6784070570926015,
+      -0.2513810266945681
+    ]
+  },
+  "residuals": {
+    "mean": 0.3318097854152188,
+    "std": 18.024627828299714,
+    "skew": 0.12016169507425445,
+    "kurtosis_excess": 0.07875102082136065,
+    "corr(residual, prediction)": 0.04537207079065121,
+    "corr(residual, mc_in)": 0.026352517144067066,
+    "corr(residual, Th_in)": 0.03472870870051285,
+    "|error| <= 10 kW": 43.733333333333334,
+    "|error| <= 20 kW": 75.13333333333333,
+    "|error| <= 30 kW": 89.4
+  },
+  "max_abs_stored_vs_refit_kW": 0.0,
+  "val_reproduction": [
+    {
+      "Model": "Linear Regression",
+      "Val R2": 0.4874812558912679,
+      "Val RMSE": 17.93172013523468,
+      "Val MAE": 14.073482666551204,
+      "Matches M8": true
+    },
+    {
+      "Model": "Polynomial Regression (deg 2)",
+      "Val R2": 0.4902995392782088,
+      "Val RMSE": 17.882349907230733,
+      "Val MAE": 14.031061372829901,
+      "Matches M8": true
+    },
+    {
+      "Model": "Decision Tree",
+      "Val R2": 0.47701303566296094,
+      "Val RMSE": 18.113922591677795,
+      "Val MAE": 14.213952303762644,
+      "Matches M8": true
+    },
+    {
+      "Model": "Random Forest",
+      "Val R2": 0.45006746715101664,
+      "Val RMSE": 18.574698865200723,
+      "Val MAE": 14.6355250164004,
+      "Matches M8": true
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Val R2": 0.4860305988678899,
+      "Val RMSE": 17.957079592926622,
+      "Val MAE": 14.0826741395907,
+      "Matches M8": true
+    },
+    {
+      "Model": "SVR (RBF)",
+      "Val R2": 0.48745447506048467,
+      "Val RMSE": 17.932188625504473,
+      "Val MAE": 14.0273000574261,
+      "Matches M8": true
+    },
+    {
+      "Model": "Neural Network (MLP)",
+      "Val R2": 0.4883327666945435,
+      "Val RMSE": 17.916817850237404,
+      "Val MAE": 14.050767955950855,
+      "Matches M8": true
+    }
+  ]
+}

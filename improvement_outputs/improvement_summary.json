@@ -1,0 +1,42 @@
+{
+  "relative_noise_sd": {
+    "hot_inlet_temperature_k": 0.050173119025170174,
+    "cold_inlet_mass_flow_kg_s": 0.05005051257809502,
+    "cold_outlet_mass_flow_kg_s": 0.05007392936360087,
+    "hot_outlet_temperature_k": 0.09914181619258577,
+    "hx_1_heat_load_kw": 0.15005955898897588
+  },
+  "bayes_same_inputs": {
+    "MAE": 14.02201325183123,
+    "MSE": 319.83837396640564,
+    "RMSE": 17.884025664441594,
+    "R2": 0.4902040066164072,
+    "MAPE": 13.821656391078477
+  },
+  "bayes_with_outlet_readings": {
+    "MAE": 14.042351904468868,
+    "MSE": 320.0490829204256,
+    "RMSE": 17.889915676727647,
+    "R2": 0.4898681539193174,
+    "MAPE": 13.841801426438607
+  },
+  "noise_free_inputs_limit": {
+    "MAE": 12.782970047871226,
+    "MSE": 266.1132091797158,
+    "RMSE": 16.312976711186582,
+    "R2": 0.575837488967104,
+    "MAPE": 12.588556362076178
+  },
+  "intervals": {
+    "constant_band_kW": 36.45587906422173,
+    "proportional_band_pct": 32.55268968675059,
+    "coverage_constant": 0.95,
+    "coverage_proportional": 0.95,
+    "mean_width_constant_kW": 72.91175812844347,
+    "mean_width_proportional_kW": 69.55196750837217,
+    "coverage_low_T_constant": 0.9807692307692307,
+    "coverage_high_T_constant": 0.9085714285714286,
+    "coverage_low_T_proportional": 0.9567307692307693,
+    "coverage_high_T_proportional": 0.9457142857142857
+  }
+}
