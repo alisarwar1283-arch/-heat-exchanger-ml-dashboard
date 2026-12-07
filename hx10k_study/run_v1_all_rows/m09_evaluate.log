@@ -1,0 +1,40 @@
+Linear Regression                test R2 0.7525 RMSE 865.0 MedAPE 2.29%  (val match: True)
+Polynomial Regression (deg 2)    test R2 0.7531 RMSE 863.9 MedAPE 2.32%  (val match: True)
+Decision Tree                    test R2 0.7269 RMSE 908.6 MedAPE 2.55%  (val match: True)
+Random Forest                    test R2 0.7347 RMSE 895.5 MedAPE 2.47%  (val match: True)
+Gradient Boosting                test R2 0.7475 RMSE 873.6 MedAPE 2.34%  (val match: True)
+SVR (RBF)                        test R2 0.7213 RMSE 917.9 MedAPE 1.51%  (val match: True)
+Neural Network (MLP)             test R2 0.7523 RMSE 865.3 MedAPE 2.34%  (val match: True)
+                           Model    Val RMSE  M8 Val RMSE  Matches M8
+0              Linear Regression  861.711628   861.711628        True
+1  Polynomial Regression (deg 2)  860.557063   860.557063        True
+2                  Decision Tree  900.978548   900.978548        True
+3                  Random Forest  886.663618   886.663618        True
+4              Gradient Boosting  871.383750   871.383750        True
+5                      SVR (RBF)  898.419376   898.419376        True
+6           Neural Network (MLP)  860.365377   860.365377        True
+                           Model   Test MAE      Test MSE  Test RMSE  Test R2  Test MAPE  Test MedAPE  Test nRMSE  Test nMAE  Val RMSE  RMSE change val->test  Predict time 1500 rows (ms)
+1  Polynomial Regression (deg 2)   640.5364  7.463664e+05   863.9250   0.7531     3.1045       2.3180      0.4969     0.0308  860.5571                 3.3679                       0.8805
+0              Linear Regression   639.7301  7.481539e+05   864.9589   0.7525     3.0989       2.2864      0.4975     0.0308  861.7116                 3.2473                       0.6653
+6           Neural Network (MLP)   644.1402  7.487057e+05   865.2778   0.7523     3.1250       2.3395      0.4977     0.0310  860.3654                 4.9124                       1.0399
+4              Gradient Boosting   649.0408  7.631842e+05   873.6042   0.7475     3.1454       2.3407      0.5025     0.0312  871.3838                 2.2204                       2.3584
+3                  Random Forest   664.9020  8.019078e+05   895.4931   0.7347     3.2194       2.4710      0.5151     0.0320  886.6636                 8.8295                      59.7910
+2                  Decision Tree   685.4460  8.255560e+05   908.6011   0.7269     3.3179       2.5471      0.5226     0.0330  900.9785                 7.6226                       0.5552
+5                      SVR (RBF)   609.0921  8.424785e+05   917.8663   0.7213     2.9505       1.5135      0.5279     0.0293  898.4194                19.4469                     166.5870
+7      Mean predictor (baseline)  1432.9056  3.022582e+06  1738.5574  -0.0000     6.9670       6.1622      1.0000     0.0689       NaN                    NaN                          NaN
+bootstrap 95% CI: {'RMSE': [821.793, 908.061], 'R2': [0.724, 0.777], 'MAE': [615.248, 674.955], 'RMSE(best) - RMSE(Polynomial Regression (deg 2))': [-2.16, 5.339], 'RMSE(best) - RMSE(linear)': [-3.229, 4.202]}
+                                           Group     n      MAE          MSE      RMSE     R2   MAPE  MedAPE  nRMSE   nMAE  Mean residual
+0                               All test records  1500  644.140   748705.680   865.278  0.752  3.125   2.339  0.498  0.031        -17.011
+1                 Cycle 1 (energy balance exact)   750  405.073   254293.891   504.276  0.917  1.945   1.669  0.288  0.019         -0.442
+2   Cycle 2 (inlet readings inconsistent with Q)   750  883.207  1243117.470  1114.952  0.583  4.305   3.478  0.645  0.043        -33.581
+3                                 Unflagged (M4)   832  404.271   251187.861   501.186  0.917  1.943   1.687  0.287  0.019         -1.718
+4                                   Flagged (M4)   668  942.900  1368368.594  1169.773  0.543  4.598   3.894  0.676  0.045        -36.060
+5         Clean state (Maintenance_Required = 0)  1014  662.944   778350.744   882.242  0.603  3.092   2.357  0.630  0.031        -13.658
+6        Fouled state (Maintenance_Required = 1)   486  604.908   686853.634   828.766  0.350  3.193   2.296  0.807  0.032        -24.008
+7                 Q lowest quarter (0-19,489 kW)   378  672.224   846105.230   919.840 -0.837  3.674   2.552  1.356  0.036       -533.735
+8               Q 2nd quarter (19,489-20,752 kW)   371  591.812   628024.844   792.480 -3.700  2.937   2.208  2.168  0.029       -102.743
+9               Q 3rd quarter (20,752-22,054 kW)   378  654.076   717525.191   847.069 -4.069  3.061   2.500  2.251  0.031         56.634
+10          Q highest quarter (22,054-25,895 kW)   373  657.659   801632.720   895.339 -0.390  2.821   2.095  1.179  0.029        517.279
+flag sensitivity: {'n_flagged_train': 3108, 'val_RMSE_all_rows | trained on all': 860.3654, 'val_RMSE_all_rows | trained unflagged': 973.1505, 'val_RMSE_unflagged_rows | trained on all': 501.7628, 'val_RMSE_unflagged_rows | trained unflagged': 194.2975, 'val_R2_unflagged_rows | trained on all': 0.9185, 'val_R2_unflagged_rows | trained unflagged': 0.9878, 'val_MedAPE_unflagged_rows | trained unflagged': 0.5418}
+blocked check: {'CV RMSE random rows': 861.4813889717683, 'CV RMSE 1000-h blocks held out': 879.5780928637489}
+outputs written to /home/abdulbasit/Desktop/ali ml project/Project/hx10k_study/m09_outputs

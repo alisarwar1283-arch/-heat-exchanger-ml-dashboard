@@ -1,0 +1,50 @@
+{
+  "rows_in": 10000,
+  "missing_values": 0,
+  "exact_duplicates_removed": 0,
+  "duplicates_on_inputs": 0,
+  "physically_invalid_removed": 0,
+  "flags": {
+    "Flag_EnergyBalance": 4431,
+    "Flag_TargetOutlier": 6,
+    "Flag_InputOutlier": 0,
+    "Flag_Any": 4435
+  },
+  "flag_energy_balance_by_cycle": {
+    "1": 0,
+    "2": 4431
+  },
+  "excluded_energy_balance": 4431,
+  "excluded_by_orig_split": {
+    "Train": 3104,
+    "Test": 668,
+    "Validation": 659
+  },
+  "rows_out": 10000,
+  "split_sizes": {
+    "Excluded": 4431,
+    "Train": 3896,
+    "Validation": 841,
+    "Test": 832
+  },
+  "cycle_by_split": {
+    "1": {
+      "Excluded": 0,
+      "Test": 750,
+      "Train": 3501,
+      "Validation": 749
+    },
+    "2": {
+      "Excluded": 4431,
+      "Test": 82,
+      "Train": 395,
+      "Validation": 92
+    }
+  },
+  "Q_mean_by_split": {
+    "Excluded": 20763.576665943503,
+    "Test": 20809.142635035685,
+    "Train": 20802.233338866125,
+    "Validation": 20790.74898155656
+  }
+}

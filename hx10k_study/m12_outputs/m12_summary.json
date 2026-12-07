@@ -1,0 +1,247 @@
+{
+  "old_recomputed": {
+    "val_M8": {
+      "MAE": 14.031061372829901,
+      "MSE": 319.77843820463494,
+      "RMSE": 17.882349907230733,
+      "R2": 0.4902995392782088,
+      "MAPE": 13.8488775569105,
+      "MedAPE": 10.970068837896438,
+      "nRMSE": 0.713933092608678,
+      "nMAE": 0.1315130142267754
+    },
+    "test_M9": {
+      "MAE": 14.203682720683329,
+      "MSE": 324.7807146101813,
+      "RMSE": 18.021673468637182,
+      "R2": 0.5143167253970292,
+      "MAPE": 13.9505937088206,
+      "MedAPE": 11.136860874583421,
+      "nRMSE": 0.6969098037787751,
+      "nMAE": 0.13195214109244854
+    },
+    "test_M11": {
+      "MAE": 14.210022413678002,
+      "MSE": 324.99696481746196,
+      "RMSE": 18.027672196305932,
+      "R2": 0.5139933407128994,
+      "MAPE": 13.959205573085436,
+      "MedAPE": 11.185810549250043,
+      "nRMSE": 0.6971417784691293,
+      "nMAE": 0.132011036808508
+    },
+    "test_M11_vs_nominal": {
+      "MAE": 5.5557652052692195,
+      "MSE": 48.55898000833935,
+      "RMSE": 6.968427369811595,
+      "R2": 0.87075269674039,
+      "MAPE": 5.407673039370078,
+      "MedAPE": 4.390308622447277,
+      "nRMSE": 0.3595098096848123,
+      "nMAE": 0.051795781616433535
+    },
+    "noise_ceiling_test": {
+      "MAE": 12.886504556914739,
+      "MSE": 267.80800632473125,
+      "RMSE": 16.364840552988326,
+      "R2": 0.5995147999079773,
+      "MAPE": 12.619169417067033,
+      "MedAPE": 10.09294317119974,
+      "nRMSE": 0.6328390001351235,
+      "nMAE": 0.11971556257071121
+    },
+    "baseline_test": {
+      "MAE": 21.2926384656178,
+      "MSE": 668.8190180040483,
+      "RMSE": 25.861535492001405,
+      "R2": -0.00016471473939705383,
+      "MAPE": 21.64563382550093,
+      "MedAPE": 17.533337913502734,
+      "nRMSE": 1.0000823539786097,
+      "nMAE": 0.19780850433629854
+    }
+  },
+  "raretech_v2": {
+    "m9_test": {
+      "MAE": 104.55528448116549,
+      "MSE": 41668.09001832238,
+      "RMSE": 204.12763168743808,
+      "R2": 0.9588755355210556,
+      "MAPE": 26.50310208008392,
+      "MedAPE": 10.142567169553134,
+      "nRMSE": 0.20279167753866117,
+      "nMAE": 0.11329146232505855
+    },
+    "m11_test": {
+      "MAE": 97.40537947208529,
+      "MSE": 40365.1969086334,
+      "RMSE": 200.91091784329043,
+      "R2": 0.9601614303481453,
+      "MAPE": 13.742200754375348,
+      "MedAPE": 8.25635403227966,
+      "nRMSE": 0.19959601612220296,
+      "nMAE": 0.10554414282816718
+    },
+    "test_baseline": {
+      "MAE": 684.3905167791148,
+      "MSE": 1013219.3993085885,
+      "RMSE": 1006.587998790264,
+      "R2": -3.642576604789838e-07,
+      "MAPE": 557.8503658538525,
+      "MedAPE": 69.60854419146773,
+      "nRMSE": 1.0000001821288136,
+      "nMAE": 0.741575166019233
+    }
+  },
+  "this_v2": {
+    "m8_best": "Polynomial Regression (deg 2)",
+    "m9_test": {
+      "MAE": 175.7449890027209,
+      "MSE": 52581.704720860274,
+      "RMSE": 229.3070097508148,
+      "R2": 0.9827276467607985,
+      "MAPE": 0.8511840093165196,
+      "MedAPE": 0.6801081506188477,
+      "nRMSE": 0.13142432514265184,
+      "nMAE": 0.00844556607088774
+    },
+    "m11_test": {
+      "MAE": 174.29095222492103,
+      "MSE": 51808.538899978514,
+      "RMSE": 227.61489164810484,
+      "R2": 0.9829816208995534,
+      "MAPE": 0.8437006469352728,
+      "MedAPE": 0.6924182755496435,
+      "nRMSE": 0.13045450969762037,
+      "nMAE": 0.008375691170066419
+    }
+  },
+  "this_v1": {
+    "m9_test": {
+      "MAE": 644.1402456700989,
+      "MSE": 748705.6804815852,
+      "RMSE": 865.27780537905,
+      "R2": 0.7522959133201467,
+      "MAPE": 3.1249681761887906,
+      "MedAPE": 2.33947274507044,
+      "nRMSE": 0.49769879111753257,
+      "nMAE": 0.030988352815029607
+    },
+    "m11_test": {
+      "MAE": 640.5673687470428,
+      "MSE": 746363.4255049173,
+      "RMSE": 863.9232752420305,
+      "R2": 0.7530708321499247,
+      "MAPE": 3.1046756691338735,
+      "MedAPE": 2.318664924514244,
+      "nRMSE": 0.496919679475542,
+      "nMAE": 0.030816468553177344
+    },
+    "ceiling_estimate": 0.8246292069752993
+  },
+  "final_model_response_check": {
+    "Mass_Flow_Rate": {
+      "expected_sign_share": 1.0,
+      "slope": 461.8560566399817
+    },
+    "Hot_Inlet_Temp": {
+      "expected_sign_share": 1.0,
+      "slope": 137.93648288108182
+    },
+    "Cold_Inlet_Temp": {
+      "expected_sign_share": 1.0,
+      "slope": -138.0637298659966
+    },
+    "Operating_Hours": {
+      "expected_sign_share": 1.0,
+      "slope": -0.981501311514796
+    }
+  },
+  "cleaning_interval_h": 3398.572698322135,
+  "maintenance_rule_accuracy_test": 0.9963942307692307,
+  "duty_vs_hours": [
+    {
+      "Operating hours": 0.0,
+      "Predicted Q at median inlets (kW)": 23213.954436818476,
+      "Duty lost vs clean (%)": 0.0
+    },
+    {
+      "Operating hours": 1000.0,
+      "Predicted Q at median inlets (kW)": 22290.475977090264,
+      "Duty lost vs clean (%)": 3.978117826678984
+    },
+    {
+      "Operating hours": 2000.0,
+      "Predicted Q at median inlets (kW)": 21307.356771533407,
+      "Duty lost vs clean (%)": 8.213153301710252
+    },
+    {
+      "Operating hours": 3398.572698322135,
+      "Predicted Q at median inlets (kW)": 19904.449620820204,
+      "Duty lost vs clean (%)": 14.256531884758228
+    },
+    {
+      "Operating hours": 4000.0,
+      "Predicted Q at median inlets (kW)": 19313.95693172054,
+      "Duty lost vs clean (%)": 16.80022899895224
+    },
+    {
+      "Operating hours": 4999.0,
+      "Predicted Q at median inlets (kW)": 18380.45141147703,
+      "Duty lost vs clean (%)": 20.821540933479522
+    }
+  ],
+  "monitoring": {
+    "val_log_residual_sd_all": 0.011011794185962208,
+    "val_log_residual_sd_cycle1": 0.009152870685313336,
+    "detect": [
+      {
+        "Readings averaged n": 1,
+        "Detectable duty loss (%), all records": 2.700910005333057,
+        "Detectable duty loss (%), consistent (cycle-1-type) records": 2.2501364332987883
+      },
+      {
+        "Readings averaged n": 5,
+        "Detectable duty loss (%), all records": 1.217028956568933,
+        "Detectable duty loss (%), consistent (cycle-1-type) records": 1.0126239100320178
+      },
+      {
+        "Readings averaged n": 10,
+        "Detectable duty loss (%), all records": 0.8621113202030628,
+        "Detectable duty loss (%), consistent (cycle-1-type) records": 0.7170997384981059
+      },
+      {
+        "Readings averaged n": 20,
+        "Detectable duty loss (%), all records": 0.6103772804066487,
+        "Detectable duty loss (%), consistent (cycle-1-type) records": 0.507600245059936
+      },
+      {
+        "Readings averaged n": 50,
+        "Detectable duty loss (%), all records": 0.38647071547827094,
+        "Detectable duty loss (%), consistent (cycle-1-type) records": 0.3213347482262874
+      }
+    ]
+  },
+  "envelope": {
+    "Hot_Inlet_Temp": [
+      174.7588867670895,
+      185.1009600820596
+    ],
+    "Cold_Inlet_Temp": [
+      26.21743124996072,
+      33.917443139635644
+    ],
+    "Mass_Flow_Rate": [
+      40.06202507464796,
+      49.78806972848673
+    ],
+    "Operating_Hours": [
+      26.84,
+      4975.16
+    ],
+    "Pressure_Drop_kPa": [
+      43.39128894706639,
+      74.44362156063907
+    ]
+  }
+}

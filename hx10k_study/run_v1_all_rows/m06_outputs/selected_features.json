@@ -1,0 +1,48 @@
+{
+ "selected": [
+  "Operating_Hours",
+  "Qmax"
+ ],
+ "pruned": {
+  "Pressure_Drop_kPa": "|r| = 0.995 with Operating_Hours",
+  "Hours_sq": "|r| = 0.968 with Operating_Hours",
+  "Qmax_x_Hours": "|r| = 0.996 with Operating_Hours"
+ },
+ "chosen_rule": "original: >= 4 votes",
+ "rule_comparison": [
+  {
+   "Rule": "original: >= 4 votes",
+   "n": 2,
+   "Features": "Operating_Hours, Qmax",
+   "CV RMSE Neural Network (MLP)": 861.4813889717683,
+   "CV RMSE Random Forest": 882.3746714824799,
+   "CV RMSE (mean)": 871.9
+  },
+  {
+   "Rule": "base inputs only (pruned)",
+   "n": 4,
+   "Features": "Operating_Hours, Mass_Flow_Rate, Cold_Inlet_Temp, Hot_Inlet_Temp",
+   "CV RMSE Neural Network (MLP)": 866.1369024072922,
+   "CV RMSE Random Forest": 879.8162606881585,
+   "CV RMSE (mean)": 873.0
+  },
+  {
+   "Rule": "all candidates (pruned)",
+   "n": 7,
+   "Features": "Operating_Hours, Qmax, Qmax_x_dP, Mass_Flow_Rate, Cold_Inlet_Temp, dTmax, Hot_Inlet_Temp",
+   "CV RMSE Neural Network (MLP)": 869.0417144222214,
+   "CV RMSE Random Forest": 877.9927007172098,
+   "CV RMSE (mean)": 873.5
+  },
+  {
+   "Rule": ">= 3 votes",
+   "n": 3,
+   "Features": "Operating_Hours, Qmax, Qmax_x_dP",
+   "CV RMSE Neural Network (MLP)": 864.6070260924919,
+   "CV RMSE Random Forest": 882.6306753887799,
+   "CV RMSE (mean)": 873.6
+  }
+ ],
+ "top_k": 6,
+ "n_candidates": 11
+}

@@ -1,0 +1,18 @@
+features: ['Operating_Hours', 'Qmax'] | sizes: 7000 1500
+Linear Regression                CV 0.7542  trainR2 0.7549  valR2 0.7558  RMSE 861.7  MedAPE 2.3%  fit 0.0s
+Polynomial Regression (deg 2)    CV 0.7544  trainR2 0.7552  valR2 0.7564  RMSE 860.6  MedAPE 2.3%  fit 0.0s
+Decision Tree                    CV 0.7264  trainR2 0.7506  valR2 0.7330  RMSE 901.0  MedAPE 2.5%  fit 0.0s
+Random Forest                    CV 0.7415  trainR2 0.8086  valR2 0.7414  RMSE 886.7  MedAPE 2.3%  fit 0.3s
+Gradient Boosting                CV 0.7473  trainR2 0.7770  valR2 0.7503  RMSE 871.4  MedAPE 2.3%  fit 0.9s
+SVR (RBF)                        CV 0.7251  trainR2 0.7291  valR2 0.7345  RMSE 898.4  MedAPE 1.5%  fit 0.9s
+Neural Network (MLP)             CV 0.7536  trainR2 0.7560  valR2 0.7566  RMSE 860.4  MedAPE 2.3%  fit 0.4s
+baseline (train mean): {'MAE': 1442.595, 'MSE': 3040934.59, 'RMSE': 1743.828, 'R2': -0.0, 'MAPE': 7.026, 'MedAPE': 6.189, 'nRMSE': 1.0, 'nMAE': 0.069}
+BEST (by validation RMSE): Neural Network (MLP)
+                           Model  CV R2 mean  CV R2 std  Train R2  Train RMSE  Val R2  Val RMSE   Val MAE  Val MAPE %  Val MedAPE %  Val nRMSE  R2 gap (train-val)  Fit time (s)  CV time (s)
+0           Neural Network (MLP)      0.7536     0.0127    0.7560    858.1907  0.7566  860.3654  647.0174      3.1484        2.3156     0.4934             -0.0006        0.3603       0.5174
+1  Polynomial Regression (deg 2)      0.7544     0.0128    0.7552    859.5417  0.7564  860.5571  645.0397      3.1357        2.2720     0.4935             -0.0012        0.0047       0.0236
+2              Linear Regression      0.7542     0.0128    0.7549    860.0478  0.7558  861.7116  645.1887      3.1342        2.2809     0.4942             -0.0009        0.0053       0.7411
+3              Gradient Boosting      0.7473     0.0120    0.7770    820.4619  0.7503  871.3838  655.3157      3.1824        2.3392     0.4997              0.0267        0.9109       0.7690
+4                  Random Forest      0.7415     0.0139    0.8086    760.0016  0.7414  886.6636  662.0476      3.2208        2.3339     0.5085              0.0672        0.3245       0.5706
+5                      SVR (RBF)      0.7251     0.0177    0.7291    904.1933  0.7345  898.4194  596.6091      2.9051        1.4829     0.5152             -0.0054        0.9069       0.7486
+6                  Decision Tree      0.7264     0.0128    0.7506    867.5613  0.7330  900.9785  682.7634      3.3222        2.5317     0.5167              0.0176        0.0094       0.0434

@@ -1,0 +1,18 @@
+features: ['Qmax', 'Pressure_Drop_kPa'] | sizes: 3896 841
+Linear Regression                CV 0.9816  trainR2 0.9818  valR2 0.9814  RMSE 239.5  MedAPE 0.7%  fit 0.0s
+Polynomial Regression (deg 2)    CV 0.9832  trainR2 0.9834  valR2 0.9831  RMSE 228.6  MedAPE 0.6%  fit 0.0s
+Decision Tree                    CV 0.9381  trainR2 0.9469  valR2 0.9411  RMSE 426.4  MedAPE 1.4%  fit 0.0s
+Random Forest                    CV 0.9790  trainR2 0.9856  valR2 0.9799  RMSE 249.3  MedAPE 0.7%  fit 0.3s
+Gradient Boosting                CV 0.9814  trainR2 0.9852  valR2 0.9814  RMSE 239.6  MedAPE 0.7%  fit 0.5s
+SVR (RBF)                        CV 0.9820  trainR2 0.9833  valR2 0.9829  RMSE 229.8  MedAPE 0.7%  fit 0.2s
+Neural Network (MLP)             CV 0.9828  trainR2 0.9833  valR2 0.9826  RMSE 231.8  MedAPE 0.7%  fit 0.2s
+baseline (train mean): {'MAE': 1456.193, 'MSE': 3089279.811, 'RMSE': 1757.635, 'R2': -0.0, 'MAPE': 7.075, 'MedAPE': 6.142, 'nRMSE': 1.0, 'nMAE': 0.07}
+BEST (by validation RMSE): Polynomial Regression (deg 2)
+                           Model  CV R2 mean  CV R2 std  Train R2  Train RMSE  Val R2  Val RMSE   Val MAE  Val MAPE %  Val MedAPE %  Val nRMSE  R2 gap (train-val)  Fit time (s)  CV time (s)
+0  Polynomial Regression (deg 2)      0.9832     0.0014    0.9834    223.8412  0.9831  228.5638  170.9435      0.8255        0.6467     0.1300              0.0003        0.0041       0.0233
+1                      SVR (RBF)      0.9820     0.0033    0.9833    224.5354  0.9829  229.7992  171.2620      0.8267        0.6681     0.1307              0.0003        0.1848       0.1647
+2           Neural Network (MLP)      0.9828     0.0014    0.9833    224.4965  0.9826  231.8250  173.5251      0.8386        0.6690     0.1319              0.0007        0.1874       0.2656
+3              Linear Regression      0.9816     0.0016    0.9818    234.2423  0.9814  239.5306  182.1116      0.8802        0.7006     0.1363              0.0003        0.0045       0.7866
+4              Gradient Boosting      0.9814     0.0016    0.9852    211.1251  0.9814  239.5601  180.9825      0.8747        0.6963     0.1363              0.0038        0.5356       0.4666
+5                  Random Forest      0.9790     0.0024    0.9856    208.4604  0.9799  249.3398  188.0570      0.9084        0.7108     0.1419              0.0057        0.2998       0.4770
+6                  Decision Tree      0.9381     0.0038    0.9469    399.7218  0.9411  426.3964  343.6619      1.6634        1.4172     0.2426              0.0058        0.0069       0.0339

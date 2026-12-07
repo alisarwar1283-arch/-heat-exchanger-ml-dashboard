@@ -1,0 +1,5 @@
+Rule,n,Features,CV RMSE Neural Network (MLP),CV RMSE Random Forest,CV RMSE (mean)
+original: >= 4 votes,2,"Qmax, Pressure_Drop_kPa",226.77033811234998,250.73728849930643,238.8
+>= 3 votes,3,"Qmax, Pressure_Drop_kPa, C_hot",229.35794350929282,250.95179981507476,240.2
+all candidates (pruned),6,"Qmax, Pressure_Drop_kPa, C_hot, Cold_Inlet_Temp, Hot_Inlet_Temp, dTmax",236.19804425400957,251.2335038789068,243.7
+base inputs only (pruned),4,"Pressure_Drop_kPa, Mass_Flow_Rate, Cold_Inlet_Temp, Hot_Inlet_Temp",235.27786921220496,327.8556943203829,281.6

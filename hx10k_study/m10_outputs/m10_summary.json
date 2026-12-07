@@ -1,0 +1,44 @@
+{
+  "model": "Polynomial Regression (deg 2)",
+  "features": [
+    "Qmax",
+    "Pressure_Drop_kPa"
+  ],
+  "importance": [
+    {
+      "Feature": "Pressure_Drop_kPa",
+      "RMSE increase (kW)": 1811.8212326587523,
+      "sd": 35.12968474738011
+    },
+    {
+      "Feature": "Qmax",
+      "RMSE increase (kW)": 1129.5448084878392,
+      "sd": 22.472614818635773
+    }
+  ],
+  "reference_point": {
+    "Hot_Inlet_Temp": 180.04473290492928,
+    "Cold_Inlet_Temp": 29.99087284756646,
+    "Mass_Flow_Rate": 44.9508378373837,
+    "Operating_Hours": 2497.5,
+    "Pressure_Drop_kPa": 58.972604580904836
+  },
+  "expected_sign_share": {
+    "Mass_Flow_Rate": 1.0,
+    "Hot_Inlet_Temp": 1.0,
+    "Cold_Inlet_Temp": 1.0,
+    "Operating_Hours": 1.0
+  },
+  "gains": {
+    "dQ/dm (kW per kg/s)": 458.53907770574426,
+    "dQ/dTh_in (kW per K)": 137.275649674948,
+    "dQ/dTc_in (kW per K)": -137.41356394432822,
+    "dQ/dhours (kW per 1000 h)": -983.0619400323667,
+    "duty lost 0 -> 4999 h (%)": 21.13324428601987
+  },
+  "physics_reference_cycle1": {
+    "dQ/dm (kW per kg/s)": 462.15357459699305,
+    "dQ/dTh_in = -dQ/dTc_in (kW per K)": 138.4397303237333,
+    "dQ/dhours (kW per 1000 h)": -989.6620793454796
+  }
+}

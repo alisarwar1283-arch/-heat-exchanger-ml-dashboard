@@ -1,0 +1,7 @@
+        Feature  RMSE increase (kW)    sd
+Operating_Hours             1323.21 25.24
+           Qmax              262.82  9.98
+expected-sign share: {'Mass_Flow_Rate': 1.0, 'Hot_Inlet_Temp': 1.0, 'Cold_Inlet_Temp': 1.0, 'Operating_Hours': 1.0}
+model gains: {'dQ/dm (kW per kg/s)': 244.67, 'dQ/dTh_in (kW per K)': 61.08, 'dQ/dTc_in (kW per K)': -64.68, 'dQ/dhours (kW per 1000 h)': -978.23, 'duty lost 0 -> 4999 h (%)': 20.5}
+physics (cycle-1 train): {'dQ/dm (kW per kg/s)': 462.15, 'dQ/dTh_in = -dQ/dTc_in (kW per K)': 138.44, 'dQ/dhours (kW per 1000 h)': -989.45}
+outputs written to /home/abdulbasit/Desktop/ali ml project/Project/hx10k_study/m10_outputs

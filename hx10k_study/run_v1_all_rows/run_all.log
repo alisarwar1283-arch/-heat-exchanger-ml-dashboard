@@ -1,0 +1,297 @@
+=== m03_eda
+{
+ "n_rows": 10000,
+ "n_columns": 13,
+ "missing_values": 0,
+ "duplicate_rows": 0,
+ "time_span": [
+  "2025-01-01 00:00:00",
+  "2026-02-21 15:00:00"
+ ],
+ "cycles": {
+  "1": 5000,
+  "2": 5000
+ },
+ "Q": {
+  "mean": 20784.713586085683,
+  "std": 1738.5088012340946,
+  "cv_pct": 8.364362559212452,
+  "min": 15297.88294335774,
+  "median": 20751.741600367215,
+  "max": 26454.10065356966,
+  "skew": 0.0754049258138626
+ },
+ "pearson_with_Q": {
+  "Fouling_Resistance": -0.8213953800427881,
+  "Operating_Hours": -0.8212318759434847,
+  "Effectiveness": 0.8211575392046674,
+  "Overall_U": 0.8182275956333926,
+  "Pressure_Drop_kPa": -0.8173974159325454,
+  "Hot_Outlet_Temp": -0.8131485985509529,
+  "Cold_Outlet_Temp": 0.8104321108339801,
+  "Maintenance_Required": -0.6617756269318102,
+  "Mass_Flow_Rate": 0.2608566322550022,
+  "Hot_Inlet_Temp": 0.11045262894711019,
+  "Cold_Inlet_Temp": -0.07512431489124477
+ },
+ "spearman_with_Q": {
+  "Fouling_Resistance": -0.8322741090579576,
+  "Operating_Hours": -0.8321420019315502,
+  "Effectiveness": 0.8319129673471297,
+  "Overall_U": 0.8294715230547153,
+  "Pressure_Drop_kPa": -0.8285891569978916,
+  "Hot_Outlet_Temp": -0.8244132393121324,
+  "Cold_Outlet_Temp": 0.8223012440910125,
+  "Maintenance_Required": -0.679829044161025,
+  "Mass_Flow_Rate": 0.23777190567528564,
+  "Hot_Inlet_Temp": 0.0964617208486172,
+  "Cold_Inlet_Temp": -0.07390959234709592
+ },
+ "physics_checks": {
+  "hot_balance_exact_share_cycle1": 1.0,
+  "hot_balance_exact_share_cycle2": 0.0,
+  "hot_balance_rel_error_sd_cycle2": 0.06947316627144597,
+  "effectiveness_identity_max_abs_err_cycle1": 4.263256414560601e-14,
+  "effectiveness_identity_sd_cycle2": 1.3685744721266209,
+  "Cc_over_Ch_cycle1": 1.3888888888888888,
+  "corr(cycle-2 balance error, recorded mass flow)": -0.64526294801334,
+  "same_hour_cross_cycle_corr_Q": 0.6740526063502602,
+  "maintenance_equals_Rf_gt_2.2e-4": 1.0,
+  "Rf_vs_hours_linear_fit": [
+   5.002663405551072e-08,
+   4.996305474074914e-05
+  ],
+  "corr(Operating_Hours, Pressure_Drop)": 0.9951208437508896
+ },
+ "autocorrelation_checks": {
+  "eff_detrended_lag1_cycle1": -0.019329903897085218,
+  "eff_detrended_lag1_cycle2": 0.020366970882235963,
+  "eff_detrended_same_hour_cross_cycle": 0.014474847004667614,
+  "note": "~0 -> a random row split does not leak neighbouring-hour information"
+ },
+ "information_check_cv_r2": {
+  "cycle 1 | hours only": 0.6612267586419825,
+  "cycle 1 | inlets + hours": 0.9909087623593443,
+  "cycle 2 | hours only": 0.6521306707261431,
+  "cycle 2 | inlets + hours": 0.6458804628945384,
+  "all | hours only": 0.6647114243165284,
+  "all | inlets + hours": 0.740510834168549
+ },
+ "high_Q_outliers_IQR": 6,
+ "maintenance_share": 0.3194
+}
+outputs written to /home/abdulbasit/Desktop/ali ml project/Project/hx10k_study/m03_outputs
+=== m04_preprocess
+{
+ "rows_in": 10000,
+ "missing_values": 0,
+ "exact_duplicates_removed": 0,
+ "duplicates_on_inputs": 0,
+ "physically_invalid_removed": 0,
+ "flags": {
+  "Flag_EnergyBalance": 4431,
+  "Flag_TargetOutlier": 6,
+  "Flag_InputOutlier": 0,
+  "Flag_Any": 4435
+ },
+ "flag_energy_balance_by_cycle": {
+  "1": 0,
+  "2": 4431
+ },
+ "rows_out": 10000,
+ "split_sizes": {
+  "Train": 7000,
+  "Test": 1500,
+  "Validation": 1500
+ },
+ "cycle_by_split": {
+  "1": {
+   "Test": 750,
+   "Train": 3501,
+   "Validation": 749
+  },
+  "2": {
+   "Test": 750,
+   "Train": 3499,
+   "Validation": 751
+  }
+ },
+ "Q_mean_by_split": {
+  "Test": 20786.52742580385,
+  "Train": 20787.405851313426,
+  "Validation": 20770.335841971395
+ }
+}
+=== m05_m06_features
+11 candidate features: ['Hot_Inlet_Temp', 'Cold_Inlet_Temp', 'Mass_Flow_Rate', 'Operating_Hours', 'Pressure_Drop_kPa', 'dTmax', 'C_hot', 'Qmax', 'Hours_sq', 'Qmax_x_Hours', 'Qmax_x_dP']
+/home/abdulbasit/.local/lib/python3.10/site-packages/statsmodels/stats/outliers_influence.py:197: RuntimeWarning: divide by zero encountered in scalar divide
+  vif = 1. / (1. - r_squared_i)
+original: >= 4 votes         n= 2  CV RMSE MLP 861.5  RF 882.4
+>= 3 votes                   n= 3  CV RMSE MLP 864.6  RF 882.6
+base inputs only (pruned)    n= 4  CV RMSE MLP 866.1  RF 879.8
+all candidates (pruned)      n= 7  CV RMSE MLP 869.0  RF 878.0
+CHOSEN RULE: original: >= 4 votes
+                   Pearson r  Mutual information  RF importance  Permutation importance (val.)  LASSO coef. (std.)  RFE rank  VIF (train)  Votes (of 6)       Final status
+Qmax                  0.2882              0.0678         0.1024                         0.1299            450.5578         1    6311.7845             6           Selected
+Pressure_Drop_kPa    -0.8172              0.5371         0.0479                         0.0074             -6.6913         1   43455.6105             6  Pruned (|r|>0.95)
+Operating_Hours      -0.8210              0.5487         0.3991                         0.2569          -1374.0731         1   31964.2673             6           Selected
+Qmax_x_Hours         -0.7956              0.4873         0.0086                        -0.0007             -0.0000         1   45289.6070             4  Pruned (|r|>0.95)
+Hours_sq             -0.7944              0.5456         0.4037                         0.2498             -0.0000         6      15.7772             4  Pruned (|r|>0.95)
+Qmax_x_dP            -0.6922              0.3487         0.0058                         0.0000             -0.0000         1   38500.1191             3           Rejected
+Mass_Flow_Rate        0.2611              0.0579         0.0067                         0.0005              0.0000         2   72287.9480             2           Rejected
+C_hot                 0.2611              0.0579         0.0066                         0.0005              0.0000         1   60279.1714             2           Rejected
+Hot_Inlet_Temp        0.1084              0.0000         0.0062                        -0.0006              0.0000         4          inf             0           Rejected
+Cold_Inlet_Temp      -0.0689              0.0050         0.0065                         0.0001             -0.0000         5          inf             0           Rejected
+dTmax                 0.1290              0.0130         0.0065                         0.0003              0.0000         3          inf             0           Rejected
+SELECTED: ['Operating_Hours', 'Qmax'] | pruned: {'Pressure_Drop_kPa': '|r| = 0.995 with Operating_Hours', 'Hours_sq': '|r| = 0.968 with Operating_Hours', 'Qmax_x_Hours': '|r| = 0.996 with Operating_Hours'}
+           Feature set   n              Model   CV R2  Val R2  Val RMSE  Val MedAPE %  Fit time (s)
+0      Base inputs (5)   5  Linear Regression  0.7542  0.7558  861.6471        2.2841        0.0294
+1      Base inputs (5)   5      Random Forest  0.7456  0.7487  874.0829        2.4002        1.1109
+2  All engineered (11)  11  Linear Regression  0.7542  0.7567  860.1175        2.2796        0.0302
+3  All engineered (11)  11      Random Forest  0.7473  0.7501  871.7788        2.4044        1.7420
+4         Selected (2)   2  Linear Regression  0.7542  0.7558  861.7116        2.2809        0.0286
+5         Selected (2)   2      Random Forest  0.7463  0.7499  872.1333        2.3346        0.6351
+=== m07_m08_train
+features: ['Operating_Hours', 'Qmax'] | sizes: 7000 1500
+Linear Regression                CV 0.7542  trainR2 0.7549  valR2 0.7558  RMSE 861.7  MedAPE 2.3%  fit 0.0s
+Polynomial Regression (deg 2)    CV 0.7544  trainR2 0.7552  valR2 0.7564  RMSE 860.6  MedAPE 2.3%  fit 0.0s
+Decision Tree                    CV 0.7264  trainR2 0.7506  valR2 0.7330  RMSE 901.0  MedAPE 2.5%  fit 0.0s
+Random Forest                    CV 0.7415  trainR2 0.8086  valR2 0.7414  RMSE 886.7  MedAPE 2.3%  fit 0.3s
+Gradient Boosting                CV 0.7473  trainR2 0.7770  valR2 0.7503  RMSE 871.4  MedAPE 2.3%  fit 0.9s
+SVR (RBF)                        CV 0.7251  trainR2 0.7291  valR2 0.7345  RMSE 898.4  MedAPE 1.5%  fit 0.9s
+Neural Network (MLP)             CV 0.7536  trainR2 0.7560  valR2 0.7566  RMSE 860.4  MedAPE 2.3%  fit 0.4s
+baseline (train mean): {'MAE': 1442.595, 'MSE': 3040934.59, 'RMSE': 1743.828, 'R2': -0.0, 'MAPE': 7.026, 'MedAPE': 6.189, 'nRMSE': 1.0, 'nMAE': 0.069}
+BEST (by validation RMSE): Neural Network (MLP)
+                           Model  CV R2 mean  CV R2 std  Train R2  Train RMSE  Val R2  Val RMSE   Val MAE  Val MAPE %  Val MedAPE %  Val nRMSE  R2 gap (train-val)  Fit time (s)  CV time (s)
+0           Neural Network (MLP)      0.7536     0.0127    0.7560    858.1907  0.7566  860.3654  647.0174      3.1484        2.3156     0.4934             -0.0006        0.3603       0.5174
+1  Polynomial Regression (deg 2)      0.7544     0.0128    0.7552    859.5417  0.7564  860.5571  645.0397      3.1357        2.2720     0.4935             -0.0012        0.0047       0.0236
+2              Linear Regression      0.7542     0.0128    0.7549    860.0478  0.7558  861.7116  645.1887      3.1342        2.2809     0.4942             -0.0009        0.0053       0.7411
+3              Gradient Boosting      0.7473     0.0120    0.7770    820.4619  0.7503  871.3838  655.3157      3.1824        2.3392     0.4997              0.0267        0.9109       0.7690
+4                  Random Forest      0.7415     0.0139    0.8086    760.0016  0.7414  886.6636  662.0476      3.2208        2.3339     0.5085              0.0672        0.3245       0.5706
+5                      SVR (RBF)      0.7251     0.0177    0.7291    904.1933  0.7345  898.4194  596.6091      2.9051        1.4829     0.5152             -0.0054        0.9069       0.7486
+6                  Decision Tree      0.7264     0.0128    0.7506    867.5613  0.7330  900.9785  682.7634      3.3222        2.5317     0.5167              0.0176        0.0094       0.0434
+=== m09_evaluate
+Linear Regression                test R2 0.7525 RMSE 865.0 MedAPE 2.29%  (val match: True)
+Polynomial Regression (deg 2)    test R2 0.7531 RMSE 863.9 MedAPE 2.32%  (val match: True)
+Decision Tree                    test R2 0.7269 RMSE 908.6 MedAPE 2.55%  (val match: True)
+Random Forest                    test R2 0.7347 RMSE 895.5 MedAPE 2.47%  (val match: True)
+Gradient Boosting                test R2 0.7475 RMSE 873.6 MedAPE 2.34%  (val match: True)
+SVR (RBF)                        test R2 0.7213 RMSE 917.9 MedAPE 1.51%  (val match: True)
+Neural Network (MLP)             test R2 0.7523 RMSE 865.3 MedAPE 2.34%  (val match: True)
+                           Model    Val RMSE  M8 Val RMSE  Matches M8
+0              Linear Regression  861.711628   861.711628        True
+1  Polynomial Regression (deg 2)  860.557063   860.557063        True
+2                  Decision Tree  900.978548   900.978548        True
+3                  Random Forest  886.663618   886.663618        True
+4              Gradient Boosting  871.383750   871.383750        True
+5                      SVR (RBF)  898.419376   898.419376        True
+6           Neural Network (MLP)  860.365377   860.365377        True
+                           Model   Test MAE      Test MSE  Test RMSE  Test R2  Test MAPE  Test MedAPE  Test nRMSE  Test nMAE  Val RMSE  RMSE change val->test  Predict time 1500 rows (ms)
+1  Polynomial Regression (deg 2)   640.5364  7.463664e+05   863.9250   0.7531     3.1045       2.3180      0.4969     0.0308  860.5571                 3.3679                       0.8805
+0              Linear Regression   639.7301  7.481539e+05   864.9589   0.7525     3.0989       2.2864      0.4975     0.0308  861.7116                 3.2473                       0.6653
+6           Neural Network (MLP)   644.1402  7.487057e+05   865.2778   0.7523     3.1250       2.3395      0.4977     0.0310  860.3654                 4.9124                       1.0399
+4              Gradient Boosting   649.0408  7.631842e+05   873.6042   0.7475     3.1454       2.3407      0.5025     0.0312  871.3838                 2.2204                       2.3584
+3                  Random Forest   664.9020  8.019078e+05   895.4931   0.7347     3.2194       2.4710      0.5151     0.0320  886.6636                 8.8295                      59.7910
+2                  Decision Tree   685.4460  8.255560e+05   908.6011   0.7269     3.3179       2.5471      0.5226     0.0330  900.9785                 7.6226                       0.5552
+5                      SVR (RBF)   609.0921  8.424785e+05   917.8663   0.7213     2.9505       1.5135      0.5279     0.0293  898.4194                19.4469                     166.5870
+7      Mean predictor (baseline)  1432.9056  3.022582e+06  1738.5574  -0.0000     6.9670       6.1622      1.0000     0.0689       NaN                    NaN                          NaN
+bootstrap 95% CI: {'RMSE': [821.793, 908.061], 'R2': [0.724, 0.777], 'MAE': [615.248, 674.955], 'RMSE(best) - RMSE(Polynomial Regression (deg 2))': [-2.16, 5.339], 'RMSE(best) - RMSE(linear)': [-3.229, 4.202]}
+                                           Group     n      MAE          MSE      RMSE     R2   MAPE  MedAPE  nRMSE   nMAE  Mean residual
+0                               All test records  1500  644.140   748705.680   865.278  0.752  3.125   2.339  0.498  0.031        -17.011
+1                 Cycle 1 (energy balance exact)   750  405.073   254293.891   504.276  0.917  1.945   1.669  0.288  0.019         -0.442
+2   Cycle 2 (inlet readings inconsistent with Q)   750  883.207  1243117.470  1114.952  0.583  4.305   3.478  0.645  0.043        -33.581
+3                                 Unflagged (M4)   832  404.271   251187.861   501.186  0.917  1.943   1.687  0.287  0.019         -1.718
+4                                   Flagged (M4)   668  942.900  1368368.594  1169.773  0.543  4.598   3.894  0.676  0.045        -36.060
+5         Clean state (Maintenance_Required = 0)  1014  662.944   778350.744   882.242  0.603  3.092   2.357  0.630  0.031        -13.658
+6        Fouled state (Maintenance_Required = 1)   486  604.908   686853.634   828.766  0.350  3.193   2.296  0.807  0.032        -24.008
+7                 Q lowest quarter (0-19,489 kW)   378  672.224   846105.230   919.840 -0.837  3.674   2.552  1.356  0.036       -533.735
+8               Q 2nd quarter (19,489-20,752 kW)   371  591.812   628024.844   792.480 -3.700  2.937   2.208  2.168  0.029       -102.743
+9               Q 3rd quarter (20,752-22,054 kW)   378  654.076   717525.191   847.069 -4.069  3.061   2.500  2.251  0.031         56.634
+10          Q highest quarter (22,054-25,895 kW)   373  657.659   801632.720   895.339 -0.390  2.821   2.095  1.179  0.029        517.279
+flag sensitivity: {'n_flagged_train': 3108, 'val_RMSE_all_rows | trained on all': 860.3654, 'val_RMSE_all_rows | trained unflagged': 973.1505, 'val_RMSE_unflagged_rows | trained on all': 501.7628, 'val_RMSE_unflagged_rows | trained unflagged': 194.2975, 'val_R2_unflagged_rows | trained on all': 0.9185, 'val_R2_unflagged_rows | trained unflagged': 0.9878, 'val_MedAPE_unflagged_rows | trained unflagged': 0.5418}
+blocked check: {'CV RMSE random rows': 861.4813889717683, 'CV RMSE 1000-h blocks held out': 879.5780928637489}
+outputs written to /home/abdulbasit/Desktop/ali ml project/Project/hx10k_study/m09_outputs
+=== m10_interpret
+        Feature  RMSE increase (kW)    sd
+Operating_Hours             1323.21 25.24
+           Qmax              262.82  9.98
+expected-sign share: {'Mass_Flow_Rate': 1.0, 'Hot_Inlet_Temp': 1.0, 'Cold_Inlet_Temp': 1.0, 'Operating_Hours': 1.0}
+model gains: {'dQ/dm (kW per kg/s)': 244.67, 'dQ/dTh_in (kW per K)': 61.08, 'dQ/dTc_in (kW per K)': -64.68, 'dQ/dhours (kW per 1000 h)': -978.23, 'duty lost 0 -> 4999 h (%)': 20.5}
+physics (cycle-1 train): {'dQ/dm (kW per kg/s)': 462.15, 'dQ/dTh_in = -dQ/dTc_in (kW per K)': 138.44, 'dQ/dhours (kW per 1000 h)': -989.45}
+outputs written to /home/abdulbasit/Desktop/ali ml project/Project/hx10k_study/m10_outputs
+=== m11_tune
+Polynomial ridge     Before (M8 default)          CV RMSE 860.1  val R2 0.7564 MedAPE 2.27%
+Polynomial ridge     After (grid best)            CV RMSE 860.1  val R2 0.7565 MedAPE 2.27%
+Gradient boosting    Before (M8 default)          CV RMSE 872.6  val R2 0.7503 MedAPE 2.34%
+Gradient boosting    After (random search)        CV RMSE 866.5  val R2 0.7539 MedAPE 2.37%
+Random forest        Before (M8 default)          CV RMSE 882.4  val R2 0.7414 MedAPE 2.33%
+Random forest        After (random search)        CV RMSE 870.9  val R2 0.7533 MedAPE 2.32%
+Neural network (MLP) Before (M8 default)          CV RMSE 861.5  val R2 0.7566 MedAPE 2.32%
+Neural network (MLP) After (random search)        CV RMSE 861.3  val R2 0.7566 MedAPE 2.32%
+Neural network (MLP) After + log target           CV RMSE 916.7  val R2 0.7330 MedAPE 2.54%
+FINAL: Polynomial ridge After (grid best) degree 2, α = 3.16
+test before: {'MAE': 644.1402456700989, 'MSE': 748705.6804815852, 'RMSE': 865.27780537905, 'R2': 0.7522959133201467, 'MAPE': 3.1249681761887906, 'MedAPE': 2.33947274507044, 'nRMSE': 0.49769879111753257, 'nMAE': 0.030988352815029607}
+test after: {'MAE': 640.5673687470428, 'MSE': 746363.4255049173, 'RMSE': 863.9232752420305, 'R2': 0.7530708321499247, 'MAPE': 3.1046756691338735, 'MedAPE': 2.318664924514244, 'nRMSE': 0.496919679475542, 'nMAE': 0.030816468553177344}
+Polynomial ridge     Disclosed: all 11 candidates CV RMSE 862.1  val R2 0.7566 MedAPE 2.32%
+disclosed clean-training: {'trained_unflagged | all test': (0.6712, 1.15), 'trained_unflagged | unflagged test': (0.9886, 0.51), 'trained_unflagged | cycle-1 test': (0.9928, 0.46), 'trained_unflagged | cycle-2 test': (0.3414, 4.54), 'final | unflagged test': (0.9194, 1.62), 'final | cycle-1 test': (0.9188, 1.62), 'final | cycle-2 test': (0.583, 3.55)}
+                  Model                         Stage   CV RMSE  CV RMSE sd   CV R2  Train R2  Val RMSE  Val R2  Val MedAPE %  R2 gap (train-val)  Fit time (s)
+0      Polynomial ridge           Before (M8 default)  860.1082     20.6859  0.7544    0.7552  860.5571  0.7564        2.2720             -0.0012        0.0061
+1      Polynomial ridge             After (grid best)  860.1080     20.6790  0.7544    0.7552  860.5493  0.7565        2.2747             -0.0013        0.0046
+2     Gradient boosting           Before (M8 default)  872.6059     20.7536  0.7473    0.7770  871.3838  0.7503        2.3392              0.0267        0.9108
+3     Gradient boosting         After (random search)  866.4596     20.8709  0.7508    0.7633  865.0972  0.7539        2.3675              0.0094        1.4902
+4         Random forest           Before (M8 default)  882.3747     19.5221  0.7415    0.8086  886.6636  0.7414        2.3339              0.0672        0.3444
+5         Random forest         After (random search)  870.8965     20.6875  0.7482    0.7664  866.1664  0.7533        2.3202              0.0131        1.8528
+6  Neural network (MLP)           Before (M8 default)  861.4814     19.9571  0.7536    0.7560  860.3654  0.7566        2.3156             -0.0006        0.3486
+7  Neural network (MLP)         After (random search)  861.2861     21.5710  0.7537    0.7557  860.3653  0.7566        2.3232             -0.0009        0.4755
+8  Neural network (MLP)            After + log target  916.6638     37.3666  0.7208    0.7422  900.9889  0.7330        2.5386              0.0092        4.9324
+9      Polynomial ridge  Disclosed: all 11 candidates  862.0578     20.8232  0.7533    0.7565  860.3220  0.7566        2.3159             -0.0001        0.0185
+ Training records  Train RMSE  CV RMSE  CV RMSE sd
+              280      814.53   874.66       18.52
+             1040      841.13   862.11       20.69
+             1799      854.47   861.09       20.52
+             2560      860.64   860.34       20.62
+             3320      856.95   860.16       20.27
+             4080      854.18   859.89       20.77
+             4840      857.79   860.08       20.92
+             5600      859.44   860.11       20.68
+outputs written to /home/abdulbasit/Desktop/ali ml project/Project/hx10k_study/m11_outputs
+=== m12_recommend_compare
+cleaning interval h* = 3399 h | rule accuracy on test: 0.994
+ Operating hours  Predicted Q at median inlets (kW)  Duty lost vs clean (%)
+             0.0                            23247.4                     0.0
+          1000.0                            22266.2                     4.2
+          2000.0                            21281.8                     8.5
+          3398.8                            19899.3                    14.4
+          4000.0                            19303.2                    17.0
+          4999.0                            18310.1                    21.2
+ Readings averaged n  Detectable duty loss (%), all records  Detectable duty loss (%), consistent (cycle-1-type) records
+                   1                                   9.86                                                         5.88
+                   5                                   4.54                                                         2.67
+                  10                                   3.23                                                         1.90
+                  20                                   2.29                                                         1.35
+                  50                                   1.46                                                         0.85
+final-model response: {'Mass_Flow_Rate': {'expected_sign_share': 1.0, 'slope': 232.52536052157706}, 'Hot_Inlet_Temp': {'expected_sign_share': 1.0, 'slope': 69.60507728915638}, 'Cold_Inlet_Temp': {'expected_sign_share': 1.0, 'slope': -69.67392563135462}, 'Operating_Hours': {'expected_sign_share': 1.0, 'slope': -0.9876664284819208}}
+                       Stage                                                                       Metric                                             Old (DWSIM)             Previous new (RareTechSEA v2)                                                                             This dataset (hx10k)                                                                         Note
+                        Data                                                                    Rows used                                                   10000                                     59263                                                                                            10000                                                                             
+                        Data                                                                       Source DWSIM simulation, 1 exchanger, 15 % Gaussian noise on Q PHE sizing records, 28 fluids, noise-free Hourly fouling log of 1 exchanger, 2 cleaning cycles; cycle 2 inlet readings inconsistent with Q                                                                             
+                        Data                                                            Target range (kW)                                                  36-199                                0.10-10865                                                                                      15298-26454                                                                             
+                        Data                                          Target coefficient of variation (%)                                                    23.2                                     109.2                                                                                              8.4                      low CV -> small % errors even for a constant prediction
+                          M6                                                            Selected features                                Th_in_C, Th_sq, Th_x_sat     20 features (geometry, fluids, flows)                                                                            Operating_Hours, Qmax                                                                             
+               M8 validation                                                                   Best model                           Polynomial Regression (deg 2)                      Neural Network (MLP)                                                                             Neural Network (MLP)                                                                             
+               M8 validation                                                                       Val R2                                                    0.49                                     0.961                                                                                            0.757                                                                             
+               M8 validation                                                                    Val nRMSE                                                   0.714                                     0.198                                                                                            0.493                                                         1.0 = mean predictor
+                     M9 test                                                                      Test R2                                                   0.514                                     0.959                                                                                            0.752                                                                             
+                     M9 test                                                    Test R2 bootstrap 95 % CI                                             0.480-0.544                               0.945-0.967                                                                                      0.724-0.777                                                                             
+                     M9 test                                                                   Test nRMSE                                                   0.697                                     0.203                                                                                            0.498                                                                             
+                     M9 test                                           Test nMAE (model / mean predictor)                                           0.132 / 0.198                             0.113 / 0.742                                                                                    0.031 / 0.069                                                                             
+                     M9 test                                   Test median APE % (model / mean predictor)                                           11.14 / 17.53                             10.14 / 69.61                                                                                      2.34 / 6.16                                                                             
+                     M9 test                               Median APE improvement over mean predictor (x)                                                    1.57                                      6.86                                                                                             2.63                                       fairer than raw MedAPE across datasets
+             M11 tuned, test                                                                  Final model                      Polynomial ridge (deg 2, α = 31.6)    Gradient boosting (After + log target)                                                             Polynomial ridge (After (grid best))                                                                             
+             M11 tuned, test                                                                      Test R2                                                   0.514                                      0.96                                                                                            0.753                                                                             
+             M11 tuned, test                                                                   Test nRMSE                                                   0.697                                       0.2                                                                                            0.497                                                                             
+             M11 tuned, test                                                          Test median APE (%)                                                   11.19                                      8.26                                                                                             2.32                                                                             
+             M11 tuned, test                                                                Test MAPE (%)                                                   13.96                                     13.74                                                                                              3.1                                                                             
+                     Ceiling                               Best achievable test R2 on the recorded target                                                     0.6                          ≈ 1 (noise-free)                                                                                ≈ 0.82 (estimate) old: 15 % noise on Q; this: cycle-2 inlets carry no information beyond hours
+Like-for-like (clean target)                                   Test R2 on noise-free / consistent records                                                   0.871                                      0.96                                                                                            0.919                                this: final model scored on cycle-1 test rows
+Like-for-like (clean target)                            Median APE on noise-free / consistent records (%)                                                    4.39                                      8.26                                                                                             1.62                                                                             
+                   Disclosed Test R2 / MedAPE on consistent records, model trained on unflagged rows only                                                       -                                         -                                                                                   0.993 / 0.46 %                                                                             

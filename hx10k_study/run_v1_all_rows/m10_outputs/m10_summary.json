@@ -1,0 +1,44 @@
+{
+  "model": "Neural Network (MLP)",
+  "features": [
+    "Operating_Hours",
+    "Qmax"
+  ],
+  "importance": [
+    {
+      "Feature": "Operating_Hours",
+      "RMSE increase (kW)": 1323.2135713995572,
+      "sd": 25.240598623253124
+    },
+    {
+      "Feature": "Qmax",
+      "RMSE increase (kW)": 262.8181255460728,
+      "sd": 9.983667991934468
+    }
+  ],
+  "reference_point": {
+    "Hot_Inlet_Temp": 180.03849184822752,
+    "Cold_Inlet_Temp": 29.987589919803355,
+    "Mass_Flow_Rate": 44.941930092738836,
+    "Operating_Hours": 2515.5,
+    "Pressure_Drop_kPa": 59.05228426464529
+  },
+  "expected_sign_share": {
+    "Mass_Flow_Rate": 1.0,
+    "Hot_Inlet_Temp": 1.0,
+    "Cold_Inlet_Temp": 1.0,
+    "Operating_Hours": 1.0
+  },
+  "gains": {
+    "dQ/dm (kW per kg/s)": 244.667364220876,
+    "dQ/dTh_in (kW per K)": 61.07535189976728,
+    "dQ/dTc_in (kW per K)": -64.67549667443193,
+    "dQ/dhours (kW per 1000 h)": -978.2318782718644,
+    "duty lost 0 -> 4999 h (%)": 20.49917289817128
+  },
+  "physics_reference_cycle1": {
+    "dQ/dm (kW per kg/s)": 462.15357459699305,
+    "dQ/dTh_in = -dQ/dTc_in (kW per K)": 138.4397303237333,
+    "dQ/dhours (kW per 1000 h)": -989.4464554821836
+  }
+}

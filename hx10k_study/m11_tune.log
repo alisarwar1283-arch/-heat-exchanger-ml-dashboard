@@ -1,0 +1,35 @@
+Polynomial ridge     Before (M8 default)          CV RMSE 224.1  val R2 0.9831 MedAPE 0.65%
+Polynomial ridge     After (grid best)            CV RMSE 223.8  val R2 0.9831 MedAPE 0.65%
+Gradient boosting    Before (M8 default)          CV RMSE 235.9  val R2 0.9814 MedAPE 0.70%
+Gradient boosting    After (random search)        CV RMSE 234.4  val R2 0.9817 MedAPE 0.68%
+Random forest        Before (M8 default)          CV RMSE 250.7  val R2 0.9799 MedAPE 0.71%
+Random forest        After (random search)        CV RMSE 244.5  val R2 0.9797 MedAPE 0.72%
+Neural network (MLP) Before (M8 default)          CV RMSE 226.8  val R2 0.9826 MedAPE 0.67%
+Neural network (MLP) After (random search)        CV RMSE 225.0  val R2 0.9828 MedAPE 0.65%
+Neural network (MLP) After + log target           CV RMSE 383.4  val R2 0.9695 MedAPE 0.91%
+FINAL: Polynomial ridge After (grid best) degree 3, α = 0.1
+test before: {'MAE': 175.7449890027209, 'MSE': 52581.704720860274, 'RMSE': 229.3070097508148, 'R2': 0.9827276467607985, 'MAPE': 0.8511840093165196, 'MedAPE': 0.6801081506188477, 'nRMSE': 0.13142432514265184, 'nMAE': 0.00844556607088774}
+test after: {'MAE': 174.29095222492103, 'MSE': 51808.538899978514, 'RMSE': 227.61489164810484, 'R2': 0.9829816208995534, 'MAPE': 0.8437006469352728, 'MedAPE': 0.6924182755496435, 'nRMSE': 0.13045450969762037, 'nMAE': 0.008375691170066419}
+Polynomial ridge     Disclosed: all 11 candidates CV RMSE 185.0  val R2 0.9882 MedAPE 0.54%
+disclosed clean-training: {'trained_unflagged | all test': (0.983, 0.68), 'trained_unflagged | unflagged test': (0.983, 0.68), 'trained_unflagged | cycle-1 test': (0.9875, 0.64), 'trained_unflagged | cycle-2 test': (0.9393, 1.66), 'final | unflagged test': (0.983, 0.69), 'final | cycle-1 test': (0.9875, 0.65), 'final | cycle-2 test': (0.9393, 1.66), 'final | excluded test-split rows': (0.2693, 5.13)}
+                  Model                         Stage   CV RMSE  CV RMSE sd   CV R2  Train R2  Val RMSE  Val R2  Val MedAPE %  R2 gap (train-val)  Fit time (s)
+0      Polynomial ridge           Before (M8 default)  224.0621      4.6243  0.9832    0.9834  228.5638  0.9831        0.6467              0.0003        0.0063
+1      Polynomial ridge             After (grid best)  223.8272      4.3391  0.9833    0.9835  228.5607  0.9831        0.6534              0.0004        0.0036
+2     Gradient boosting           Before (M8 default)  235.9290      4.1428  0.9814    0.9852  239.5601  0.9814        0.6963              0.0038        0.5549
+3     Gradient boosting         After (random search)  234.4271      5.2991  0.9816    0.9856  237.8436  0.9817        0.6768              0.0039        1.1524
+4         Random forest           Before (M8 default)  250.7373      7.8199  0.9790    0.9856  249.3398  0.9799        0.7108              0.0057        0.3152
+5         Random forest         After (random search)  244.5348      7.5509  0.9800    0.9915  250.4611  0.9797        0.7168              0.0119        1.5404
+6  Neural network (MLP)           Before (M8 default)  226.7703      4.0105  0.9828    0.9833  231.8250  0.9826        0.6690              0.0007        0.1915
+7  Neural network (MLP)         After (random search)  224.9524      4.7357  0.9831    0.9834  230.3445  0.9828        0.6464              0.0006        0.2786
+8  Neural network (MLP)            After + log target  383.3880     67.6674  0.9488    0.9711  307.1413  0.9695        0.9149              0.0017        8.0567
+9      Polynomial ridge  Disclosed: all 11 candidates  184.9954      2.6131  0.9886    0.9893  190.7497  0.9882        0.5382              0.0011        0.1013
+ Training records  Train RMSE  CV RMSE  CV RMSE sd
+              155      226.72   233.43        8.58
+              578      220.41   225.86        4.58
+             1001      222.68   225.05        4.85
+             1424      222.26   224.27        4.36
+             1847      223.89   224.12        4.37
+             2270      222.99   224.03        4.43
+             2693      222.29   223.92        4.30
+             3116      223.14   223.82        4.34
+outputs written to /home/abdulbasit/Desktop/ali ml project/Project/hx10k_study/m11_outputs

@@ -1,0 +1,82 @@
+{
+ "n_rows": 10000,
+ "n_columns": 13,
+ "missing_values": 0,
+ "duplicate_rows": 0,
+ "time_span": [
+  "2025-01-01 00:00:00",
+  "2026-02-21 15:00:00"
+ ],
+ "cycles": {
+  "1": 5000,
+  "2": 5000
+ },
+ "Q": {
+  "mean": 20784.713586085683,
+  "std": 1738.5088012340946,
+  "cv_pct": 8.364362559212452,
+  "min": 15297.88294335774,
+  "median": 20751.741600367215,
+  "max": 26454.10065356966,
+  "skew": 0.0754049258138626
+ },
+ "pearson_with_Q": {
+  "Fouling_Resistance": -0.8213953800427881,
+  "Operating_Hours": -0.8212318759434847,
+  "Effectiveness": 0.8211575392046674,
+  "Overall_U": 0.8182275956333926,
+  "Pressure_Drop_kPa": -0.8173974159325454,
+  "Hot_Outlet_Temp": -0.8131485985509529,
+  "Cold_Outlet_Temp": 0.8104321108339801,
+  "Maintenance_Required": -0.6617756269318102,
+  "Mass_Flow_Rate": 0.2608566322550022,
+  "Hot_Inlet_Temp": 0.11045262894711019,
+  "Cold_Inlet_Temp": -0.07512431489124477
+ },
+ "spearman_with_Q": {
+  "Fouling_Resistance": -0.8322741090579576,
+  "Operating_Hours": -0.8321420019315502,
+  "Effectiveness": 0.8319129673471297,
+  "Overall_U": 0.8294715230547153,
+  "Pressure_Drop_kPa": -0.8285891569978916,
+  "Hot_Outlet_Temp": -0.8244132393121324,
+  "Cold_Outlet_Temp": 0.8223012440910125,
+  "Maintenance_Required": -0.679829044161025,
+  "Mass_Flow_Rate": 0.23777190567528564,
+  "Hot_Inlet_Temp": 0.0964617208486172,
+  "Cold_Inlet_Temp": -0.07390959234709592
+ },
+ "physics_checks": {
+  "hot_balance_exact_share_cycle1": 1.0,
+  "hot_balance_exact_share_cycle2": 0.0,
+  "hot_balance_rel_error_sd_cycle2": 0.06947316627144597,
+  "effectiveness_identity_max_abs_err_cycle1": 4.263256414560601e-14,
+  "effectiveness_identity_sd_cycle2": 1.3685744721266209,
+  "Cc_over_Ch_cycle1": 1.3888888888888888,
+  "corr(cycle-2 balance error, recorded mass flow)": -0.64526294801334,
+  "same_hour_cross_cycle_corr_Q": 0.6740526063502602,
+  "maintenance_equals_Rf_gt_2.2e-4": 1.0,
+  "Rf_vs_hours_linear_fit": [
+   5.002663405551072e-08,
+   4.996305474074914e-05
+  ],
+  "corr(Operating_Hours, Pressure_Drop)": 0.9951208437508896
+ },
+ "autocorrelation_checks": {
+  "eff_detrended_lag1_cycle1": -0.019329903897085218,
+  "eff_detrended_lag1_cycle2": 0.020366970882235963,
+  "eff_detrended_same_hour_cross_cycle": 0.014474847004667614,
+  "note": "~0 -> a random row split does not leak neighbouring-hour information"
+ },
+ "information_check_cv_r2": {
+  "cycle 1 | hours only": 0.6612267586419825,
+  "cycle 1 | inlets + hours": 0.9909087623593443,
+  "cycle 2 | hours only": 0.6521306707261431,
+  "cycle 2 | inlets + hours": 0.6458804628945384,
+  "all | hours only": 0.6647114243165284,
+  "all | inlets + hours": 0.740510834168549
+ },
+ "high_Q_outliers_IQR": 6,
+ "maintenance_share": 0.3194
+}
+outputs written to /home/abdulbasit/Desktop/ali ml project/Project/hx10k_study/m03_outputs

@@ -1,0 +1,28 @@
+11 candidate features: ['Hot_Inlet_Temp', 'Cold_Inlet_Temp', 'Mass_Flow_Rate', 'Operating_Hours', 'Pressure_Drop_kPa', 'dTmax', 'C_hot', 'Qmax', 'Hours_sq', 'Qmax_x_Hours', 'Qmax_x_dP']
+/home/abdulbasit/.local/lib/python3.10/site-packages/statsmodels/stats/outliers_influence.py:197: RuntimeWarning: divide by zero encountered in scalar divide
+  vif = 1. / (1. - r_squared_i)
+original: >= 4 votes         n= 2  CV RMSE MLP 226.8  RF 250.7
+>= 3 votes                   n= 3  CV RMSE MLP 229.4  RF 251.0
+base inputs only (pruned)    n= 4  CV RMSE MLP 235.3  RF 327.9
+all candidates (pruned)      n= 6  CV RMSE MLP 236.2  RF 251.2
+CHOSEN RULE: original: >= 4 votes
+                   Pearson r  Mutual information  RF importance  Permutation importance (val.)  LASSO coef. (std.)  RFE rank  VIF (train)  Votes (of 6)       Final status
+Qmax_x_Hours         -0.7816              0.4797         0.0016                         0.0004          -1313.3930         1   46310.8663             6  Pruned (|r|>0.95)
+Qmax                  0.5566              0.2923         0.2970                         0.5440            944.1954         1    5707.1604             6           Selected
+Pressure_Drop_kPa    -0.8227              0.5658         0.0383                         0.0141           -112.5563         1   45302.2650             6           Selected
+Hours_sq             -0.8009              0.5759         0.3323                         0.2743             -6.2534         4      15.8443             5  Pruned (|r|>0.95)
+Operating_Hours      -0.8262              0.5832         0.3303                         0.2882             -0.0000         1   37662.9681             5  Pruned (|r|>0.95)
+Qmax_x_dP            -0.6215              0.3017         0.0001                         0.0000             -0.0000         1   45025.2085             3           Rejected
+C_hot                 0.5159              0.2128         0.0003                         0.0001              0.3096         5   92317.6628             3           Rejected
+Mass_Flow_Rate        0.5159              0.2128         0.0002                         0.0001            109.9435         2   71572.2117             1           Rejected
+Cold_Inlet_Temp      -0.1042              0.0253         0.0000                         0.0000              0.0000         1          inf             1           Rejected
+Hot_Inlet_Temp        0.1842              0.0184         0.0000                         0.0000             39.4367         3          inf             1           Rejected
+dTmax                 0.2102              0.0111         0.0000                        -0.0000              0.0000         6          inf             0           Rejected
+SELECTED: ['Qmax', 'Pressure_Drop_kPa'] | pruned: {'Qmax_x_Hours': '|r| = 0.991 with Pressure_Drop_kPa', 'Hours_sq': '|r| = 0.963 with Pressure_Drop_kPa', 'Operating_Hours': '|r| = 0.995 with Pressure_Drop_kPa'}
+           Feature set   n              Model   CV R2  Val R2  Val RMSE  Val MedAPE %  Fit time (s)
+0      Base inputs (5)   5  Linear Regression  0.9874  0.9870  200.5400        0.5679        0.0284
+1      Base inputs (5)   5      Random Forest  0.9576  0.9624  340.6468        1.0209        0.7136
+2  All engineered (11)  11  Linear Regression  0.9889  0.9885  188.7636        0.5402        0.0297
+3  All engineered (11)  11      Random Forest  0.9796  0.9819  236.3738        0.6336        0.9979
+4         Selected (2)   2  Linear Regression  0.9816  0.9814  239.5306        0.7006        0.0178
+5         Selected (2)   2      Random Forest  0.9747  0.9778  261.9706        0.7300        0.4779

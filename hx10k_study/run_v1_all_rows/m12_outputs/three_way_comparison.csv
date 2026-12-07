@@ -1,0 +1,25 @@
+Stage,Metric,Old (DWSIM),Previous new (RareTechSEA v2),This dataset (hx10k),Note
+Data,Rows used,10000,59263,10000,
+Data,Source,"DWSIM simulation, 1 exchanger, 15 % Gaussian noise on Q","PHE sizing records, 28 fluids, noise-free","Hourly fouling log of 1 exchanger, 2 cleaning cycles; cycle 2 inlet readings inconsistent with Q",
+Data,Target range (kW),36-199,0.10-10865,15298-26454,
+Data,Target coefficient of variation (%),23.2,109.2,8.4,low CV -> small % errors even for a constant prediction
+M6,Selected features,"Th_in_C, Th_sq, Th_x_sat","20 features (geometry, fluids, flows)","Operating_Hours, Qmax",
+M8 validation,Best model,Polynomial Regression (deg 2),Neural Network (MLP),Neural Network (MLP),
+M8 validation,Val R2,0.49,0.961,0.757,
+M8 validation,Val nRMSE,0.714,0.198,0.493,1.0 = mean predictor
+M9 test,Test R2,0.514,0.959,0.752,
+M9 test,Test R2 bootstrap 95 % CI,0.480-0.544,0.945-0.967,0.724-0.777,
+M9 test,Test nRMSE,0.697,0.203,0.498,
+M9 test,Test nMAE (model / mean predictor),0.132 / 0.198,0.113 / 0.742,0.031 / 0.069,
+M9 test,Test median APE % (model / mean predictor),11.14 / 17.53,10.14 / 69.61,2.34 / 6.16,
+M9 test,Median APE improvement over mean predictor (x),1.57,6.86,2.63,fairer than raw MedAPE across datasets
+"M11 tuned, test",Final model,"Polynomial ridge (deg 2, α = 31.6)",Gradient boosting (After + log target),Polynomial ridge (After (grid best)),
+"M11 tuned, test",Test R2,0.514,0.96,0.753,
+"M11 tuned, test",Test nRMSE,0.697,0.2,0.497,
+"M11 tuned, test",Test median APE (%),11.19,8.26,2.32,
+"M11 tuned, test",Median APE improvement over mean predictor (x),1.57,8.43,2.66,
+"M11 tuned, test",Test MAPE (%),13.96,13.74,3.1,
+Ceiling,Best achievable test R2 on the recorded target,0.6,≈ 1 (noise-free),≈ 0.82 (estimate),old: 15 % noise on Q; this: cycle-2 inlets carry no information beyond hours
+Like-for-like (clean target),Test R2 on noise-free / consistent records,0.871,0.96,0.919,this: final model scored on cycle-1 test rows
+Like-for-like (clean target),Median APE on noise-free / consistent records (%),4.39,8.26,1.62,
+Disclosed,"Test R2 / MedAPE on consistent records, model trained on unflagged rows only",-,-,0.993 / 0.46 %,

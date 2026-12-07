@@ -1,0 +1,147 @@
+{
+  "selected_model": "Polynomial Regression (deg 2)",
+  "features": [
+    "Qmax",
+    "Pressure_Drop_kPa"
+  ],
+  "test_metrics": {
+    "MAE": 175.7449890027209,
+    "MSE": 52581.704720860274,
+    "RMSE": 229.3070097508148,
+    "R2": 0.9827276467607985,
+    "MAPE": 0.8511840093165196,
+    "MedAPE": 0.6801081506188477,
+    "nRMSE": 0.13142432514265184,
+    "nMAE": 0.00844556607088774
+  },
+  "test_baseline": {
+    "MAE": 1444.4429430129273,
+    "MSE": 3044317.6182600143,
+    "RMSE": 1744.797300049497,
+    "R2": -1.568138681617981e-05,
+    "MAPE": 6.988918691529954,
+    "MedAPE": 6.29931858622332,
+    "nRMSE": 1.00000784066267,
+    "nMAE": 0.0694138614140193
+  },
+  "test_metrics_cycle1": {
+    "MAE": 156.9210279093672,
+    "MSE": 38725.359790194154,
+    "RMSE": 196.7876007023668,
+    "R2": 0.9873417725331346,
+    "MAPE": 0.7602720779267441,
+    "MedAPE": 0.6241044038852861,
+    "nRMSE": 0.11250878839835324,
+    "nMAE": 0.007539395085217117
+  },
+  "test_metrics_cycle2": {
+    "MAE": 347.9153648565655,
+    "MSE": 179316.56689158708,
+    "RMSE": 423.4578690868633,
+    "R2": 0.9382736258131156,
+    "MAPE": 1.6826955769059277,
+    "MedAPE": 1.6521151063861552,
+    "nRMSE": 0.2484479305345175,
+    "nMAE": 0.016751265820302494
+  },
+  "bootstrap_95ci": {
+    "RMSE": [
+      215.86975467865886,
+      243.64717845999033
+    ],
+    "R2": [
+      0.9799746995652137,
+      0.9850139920058328
+    ],
+    "MAE": [
+      166.0257298663492,
+      185.86704922086582
+    ],
+    "RMSE(best) - RMSE(Neural Network (MLP))": [
+      -2.0142433539160414,
+      3.9283485852969315
+    ],
+    "RMSE(best) - RMSE(linear)": [
+      -15.24475960896527,
+      -5.606868137135483
+    ]
+  },
+  "flag_sensitivity": {
+    "n_flagged_train": 4,
+    "val_RMSE_all_rows | trained on all": 228.56379954770037,
+    "val_RMSE_all_rows | trained unflagged": 228.55624094816613,
+    "val_RMSE_unflagged_rows | trained on all": 228.56379954770037,
+    "val_RMSE_unflagged_rows | trained unflagged": 228.55624094816613,
+    "val_R2_unflagged_rows | trained on all": 0.9830887313232751,
+    "val_R2_unflagged_rows | trained unflagged": 0.9830898498153041,
+    "val_MedAPE_unflagged_rows | trained unflagged": 0.6466422860027063
+  },
+  "excluded_test_rows": {
+    "n": 668,
+    "MAE": 1220.1300277682917,
+    "MSE": 2189744.451650305,
+    "RMSE": 1479.77851439001,
+    "R2": 0.2686558971750149,
+    "MAPE": 5.919722808882976,
+    "MedAPE": 5.162959105685465,
+    "nRMSE": 0.8551865894791528,
+    "nMAE": 0.05877776611296985
+  },
+  "blocked_cv_check": {
+    "CV RMSE random rows": 224.06205483708172,
+    "CV RMSE 1000-h blocks held out": 225.49608836919668
+  },
+  "residuals": {
+    "mean": -5.153564862514354,
+    "std": 229.38698469131197,
+    "corr(residual, prediction)": -0.030616692672700556,
+    "|APE| <= 1 %": 67.66826923076923,
+    "|APE| <= 2 %": 92.66826923076923,
+    "|APE| <= 5 %": 99.8798076923077,
+    "|APE| <= 10 %": 100.0
+  },
+  "val_reproduction": [
+    {
+      "Model": "Linear Regression",
+      "Val RMSE": 239.53063099375547,
+      "M8 Val RMSE": 239.53063099375547,
+      "Matches M8": true
+    },
+    {
+      "Model": "Polynomial Regression (deg 2)",
+      "Val RMSE": 228.56379954770037,
+      "M8 Val RMSE": 228.5637995477004,
+      "Matches M8": true
+    },
+    {
+      "Model": "Decision Tree",
+      "Val RMSE": 426.3964484902506,
+      "M8 Val RMSE": 426.3964484902506,
+      "Matches M8": true
+    },
+    {
+      "Model": "Random Forest",
+      "Val RMSE": 249.33978727697962,
+      "M8 Val RMSE": 249.3397872769796,
+      "Matches M8": true
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Val RMSE": 239.5601397754923,
+      "M8 Val RMSE": 239.5601397754923,
+      "Matches M8": true
+    },
+    {
+      "Model": "SVR (RBF)",
+      "Val RMSE": 229.79915169653222,
+      "M8 Val RMSE": 229.79915169653225,
+      "Matches M8": true
+    },
+    {
+      "Model": "Neural Network (MLP)",
+      "Val RMSE": 231.8249701959177,
+      "M8 Val RMSE": 231.8249701959177,
+      "Matches M8": true
+    }
+  ]
+}

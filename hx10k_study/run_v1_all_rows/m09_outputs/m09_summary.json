@@ -1,0 +1,136 @@
+{
+  "selected_model": "Neural Network (MLP)",
+  "features": [
+    "Operating_Hours",
+    "Qmax"
+  ],
+  "test_metrics": {
+    "MAE": 644.1402456700989,
+    "MSE": 748705.6804815852,
+    "RMSE": 865.27780537905,
+    "R2": 0.7522959133201467,
+    "MAPE": 3.1249681761887906,
+    "MedAPE": 2.33947274507044,
+    "nRMSE": 0.49769879111753257,
+    "nMAE": 0.030988352815029607
+  },
+  "test_baseline": {
+    "MAE": 1432.9056190456763,
+    "MSE": 3022581.8300103373,
+    "RMSE": 1738.557399112936,
+    "R2": -2.552888938023301e-07,
+    "MAPE": 6.96703177356291,
+    "MedAPE": 6.1621938749432505,
+    "nRMSE": 1.0000001276444388,
+    "nMAE": 0.06893434337025937
+  },
+  "test_metrics_cycle1": {
+    "MAE": 405.07324919498575,
+    "MSE": 254293.89087186145,
+    "RMSE": 504.2756100307266,
+    "R2": 0.9168785020583501,
+    "MAPE": 1.9451081724625117,
+    "MedAPE": 1.6687911166029576,
+    "nRMSE": 0.2883079914633826,
+    "nMAE": 0.019462065121683407
+  },
+  "test_metrics_cycle2": {
+    "MAE": 883.207242145212,
+    "MSE": 1243117.470091309,
+    "RMSE": 1114.951779267296,
+    "R2": 0.5834623497147603,
+    "MAPE": 4.304828179915071,
+    "MedAPE": 3.4782800378280587,
+    "nRMSE": 0.6453972809713717,
+    "nMAE": 0.042544567047748
+  },
+  "bootstrap_95ci": {
+    "RMSE": [
+      821.7929786960791,
+      908.0609061075737
+    ],
+    "R2": [
+      0.7243862295306963,
+      0.7772451963044573
+    ],
+    "MAE": [
+      615.2479349709928,
+      674.9548814342176
+    ],
+    "RMSE(best) - RMSE(Polynomial Regression (deg 2))": [
+      -2.15969559752929,
+      5.339237267233497
+    ],
+    "RMSE(best) - RMSE(linear)": [
+      -3.2290566022247447,
+      4.202337703444781
+    ]
+  },
+  "flag_sensitivity": {
+    "n_flagged_train": 3108,
+    "val_RMSE_all_rows | trained on all": 860.3653768373596,
+    "val_RMSE_all_rows | trained unflagged": 973.1504548700041,
+    "val_RMSE_unflagged_rows | trained on all": 501.76280172728445,
+    "val_RMSE_unflagged_rows | trained unflagged": 194.29754957383125,
+    "val_R2_unflagged_rows | trained on all": 0.9184998855068437,
+    "val_R2_unflagged_rows | trained unflagged": 0.9877793039558431,
+    "val_MedAPE_unflagged_rows | trained unflagged": 0.5417507720316905
+  },
+  "blocked_cv_check": {
+    "CV RMSE random rows": 861.4813889717683,
+    "CV RMSE 1000-h blocks held out": 879.5780928637489
+  },
+  "residuals": {
+    "mean": -17.011297530317012,
+    "std": 865.3990832481729,
+    "corr(residual, prediction)": -0.004171395971327111,
+    "|APE| <= 1 %": 21.133333333333333,
+    "|APE| <= 2 %": 44.2,
+    "|APE| <= 5 %": 81.33333333333333,
+    "|APE| <= 10 %": 96.33333333333334
+  },
+  "val_reproduction": [
+    {
+      "Model": "Linear Regression",
+      "Val RMSE": 861.7116277628426,
+      "M8 Val RMSE": 861.7116277628426,
+      "Matches M8": true
+    },
+    {
+      "Model": "Polynomial Regression (deg 2)",
+      "Val RMSE": 860.5570629326411,
+      "M8 Val RMSE": 860.5570629326411,
+      "Matches M8": true
+    },
+    {
+      "Model": "Decision Tree",
+      "Val RMSE": 900.978547720861,
+      "M8 Val RMSE": 900.978547720861,
+      "Matches M8": true
+    },
+    {
+      "Model": "Random Forest",
+      "Val RMSE": 886.6636175439204,
+      "M8 Val RMSE": 886.6636175439204,
+      "Matches M8": true
+    },
+    {
+      "Model": "Gradient Boosting",
+      "Val RMSE": 871.3837501078366,
+      "M8 Val RMSE": 871.3837501078366,
+      "Matches M8": true
+    },
+    {
+      "Model": "SVR (RBF)",
+      "Val RMSE": 898.4193758120059,
+      "M8 Val RMSE": 898.4193758120059,
+      "Matches M8": true
+    },
+    {
+      "Model": "Neural Network (MLP)",
+      "Val RMSE": 860.3653768373596,
+      "M8 Val RMSE": 860.3653768373596,
+      "Matches M8": true
+    }
+  ]
+}

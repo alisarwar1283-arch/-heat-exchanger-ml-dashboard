@@ -1,0 +1,5 @@
+Rule,n,Features,CV RMSE Neural Network (MLP),CV RMSE Random Forest,CV RMSE (mean)
+original: >= 4 votes,2,"Operating_Hours, Qmax",861.4813889717683,882.3746714824799,871.9
+base inputs only (pruned),4,"Operating_Hours, Mass_Flow_Rate, Cold_Inlet_Temp, Hot_Inlet_Temp",866.1369024072922,879.8162606881585,873.0
+all candidates (pruned),7,"Operating_Hours, Qmax, Qmax_x_dP, Mass_Flow_Rate, Cold_Inlet_Temp, dTmax, Hot_Inlet_Temp",869.0417144222214,877.9927007172098,873.5
+>= 3 votes,3,"Operating_Hours, Qmax, Qmax_x_dP",864.6070260924919,882.6306753887799,873.6

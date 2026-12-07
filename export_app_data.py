@@ -1,27 +1,23 @@
-"""Milestone 13: export the small data files the Streamlit dashboard (app.py) needs.
+"""Milestone 13: export the small data file the Streamlit dashboard (app.py) needs.
 
-The dashboard must not depend on the 8 MB workbook or on a pickled model (pickles break across scikit-learn
-versions), so it refits the selected model from this file at startup. Run once after any change to the dataset:
+The dashboard uses the hx10k study (hx10k_study/, dataset heat_exchanger_data_clean_10000.csv), whose final model
+(Milestone 11: degree-3 polynomial ridge, alpha = 0.1, features Qmax and Pressure_Drop_kPa) gave the best results of
+the datasets studied. The app refits that model from this file at startup instead of loading a pickle, so it does not
+depend on the scikit-learn version. Run once after re-running the hx10k study:
     python export_app_data.py
-Outputs: ./app_data/hx_splits.csv      (one row per record: split, physical inputs, recorded and nominal heat load)
-         ./app_data/simulator_grid.csv  (noise-free DWSIM heat load on the 100 x 100 input grid)
+Output: ./app_data/hx10k_app.csv  (records kept by the M4 energy-balance check, with their Train/Validation/Test split)
 """
-from hx_common import load_data, out_dir, TARGET, CSV
+import os
 import pandas as pd
 
-d = load_data()
-df = pd.concat(d.values(), ignore_index=True)
-cols = {"ID": "ID", "Split": "split", "Th_in_C": "Th_in_C", "mc_in_kg_s": "mc_in_kg_s", "mh_kg_s": "mh_kg_s",
-        TARGET: "Q_kW", "Q_nominal": "Q_nominal_kW", "Flag_Any (M4 quality flag)": "flag_m4"}
-out = df[list(cols)].rename(columns=cols).sort_values("ID")
-path = f"{out_dir('app_data')}/hx_splits.csv"
-out.to_csv(path, index=False, float_format="%.6g")
-print(out.split.value_counts().to_dict(), "->", path)
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(HERE, "hx10k_study", "data", "clean_split.csv")
+COLS = ["ID", "Split", "Cycle", "Operating_Hours", "Hot_Inlet_Temp", "Cold_Inlet_Temp", "Mass_Flow_Rate",
+        "Pressure_Drop_kPa", "Heat_Duty_kW", "Maintenance_Required"]
 
-# noise-free DWSIM grid (100 x 100 operating points), used as the "simulator" reference curve in the dashboard
-raw = pd.read_csv(CSV)
-grid = pd.DataFrame({"Th_in_C": raw.hot_inlet_temperature_k - 273.15, "mc_in_kg_s": raw.cold_inlet_mass_flow_kg_s,
-                     "Q_sim_kW": raw.hx_1_heat_load_kw}).sort_values(["Th_in_C", "mc_in_kg_s"])
-gpath = f"{out_dir('app_data')}/simulator_grid.csv"
-grid.to_csv(gpath, index=False, float_format="%.6g")
-print(len(grid), "grid points ->", gpath)
+df = pd.read_csv(SRC)
+df = df[df.Split != "Excluded"][COLS]
+os.makedirs(os.path.join(HERE, "app_data"), exist_ok=True)
+out = os.path.join(HERE, "app_data", "hx10k_app.csv")
+df.to_csv(out, index=False, float_format="%.10g")
+print(df.Split.value_counts().to_dict(), "->", out)
